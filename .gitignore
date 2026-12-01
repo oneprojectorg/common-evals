@@ -12,3 +12,6 @@ results/
 node_modules/
 # Local model binaries downloaded next to the repo.
 *.llamafile
+# Built decks and rendered diagrams; rebuild with `just rigor-presentation`.
+presentations/*.html
+presentations/diagrams/*.svg

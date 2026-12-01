@@ -1,0 +1,20 @@
+@startuml run
+skinparam shadowing false
+skinparam defaultFontName Roboto
+skinparam ArrowColor #444444
+skinparam sequenceLifeLineBorderColor #999999
+
+participant "just eval-*" as just
+participant "promptfoo" as pf
+participant "target model" as model
+participant "judge\nGLM-5.3 (fixed)" as judge
+
+just -> pf : config + provider filter + grader
+pf -> model : template filled with case vars
+model --> pf : answer
+pf -> pf : exact checks\n(contains label, word count)
+pf -> judge : llm-rubric x2
+judge --> pf : pass / fail + score
+pf --> just : results/matrix.json
+just -> just : just scores -> CSV\njust costs -> $
+@enduml

@@ -211,3 +211,10 @@ build-presentation FILE:
 
 # Rebuild the deck on how this repository works: presentations/common-evals.html.
 presentation: (build-presentation "presentations/common-evals.md")
+
+# Render the PlantUML sources in presentations/diagrams/ to SVG. Needs plantuml (Brewfile).
+diagrams:
+    plantuml -tsvg presentations/diagrams/*.puml
+
+# Rebuild the eval-rigor deck, rendering its diagrams first: presentations/eval-rigor.html.
+rigor-presentation: diagrams (build-presentation "presentations/eval-rigor.md")

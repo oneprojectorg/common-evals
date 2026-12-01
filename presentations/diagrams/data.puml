@@ -1,0 +1,13 @@
+@startuml data
+skinparam shadowing false
+skinparam defaultFontName Roboto
+skinparam ArrowColor #444444
+skinparam rectangleBorderColor #444444
+
+rectangle "data/catalog.yaml\n<size:11>19 public PB datasets</size>" as catalog
+rectangle "data/raw/<id>/\n<size:11>CSV / JSON exports</size>" as raw
+rectangle "tests/generated/*.yaml\n+ promptfooconfig.generated.yaml" as gen
+
+catalog -down-> raw : just download
+raw -down-> gen : just build-cases\n<size:11>seeded sample, names stripped</size>
+@enduml
