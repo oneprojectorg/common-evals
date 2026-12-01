@@ -7,6 +7,9 @@ description: How the eval suite is glued together, and where it needs rigor.
 
 # Three tasks
 
+Three places on Common where we want an LLM to help, and how we check each
+one.
+
 | Task | Check |
 |---|---|
 | Summarize a proposal for its card | word limit + LLM rubric |
@@ -15,9 +18,14 @@ description: How the eval suite is glued together, and where it needs rigor.
 
 # The pieces
 
+Almost everything is configuration. The only real code is four small
+scripts.
+
 ![](presentations/diagrams/pieces.svg)
 
 # One run
+
+What happens when you type `just eval`.
 
 ![](presentations/diagrams/run.svg)
 
@@ -25,62 +33,80 @@ description: How the eval suite is glued together, and where it needs rigor.
 
 ![](presentations/diagrams/judge.svg)
 
-- same judge for every model: a score gap means the model, not the judge
-- open model: independent of the lab APIs under test
+- Every model's answers get graded by the same judge, so when a score moves,
+  it's the model that moved.
+- The judge is an open model — the labs we're comparing don't get to grade
+  their own homework. Except GLM, which does. More on that later.
 
 # Real data pipeline
 
 ![](presentations/diagrams/data.svg)
 
-| Dataset | Gold label made by |
+| Dataset | Who made the gold label |
 |---|---|
-| Cambridge PB | staff |
-| Engaged CA, state employees | AI |
-| Engaged CA, LA Fires | AI |
+| Cambridge PB | city staff |
+| Engaged CA, state employees | an AI |
+| Engaged CA, LA Fires | an AI |
+
+Hold on to that last column — it comes back.
 
 # Status: it runs
 
-GLM-5.3 Flash, this machine, Dec 1:
+I ran GLM-5.3 Flash over the suite this morning:
 
-- 11 cases - 9 pass, 2 fail, 0 errors - 28 s - ~$0.01
-- both failures: leaked reasoning blew the 90-word limit
+- 11 cases, 9 passed, 2 failed, 28 seconds, about a cent
+- both failures were the model leaking its reasoning past the 90-word
+  limit — a formatting problem, not a bad summary
 
-# Rigor concerns {.dark}
+So the plumbing works. What I'm less sure about is what the numbers mean.
 
-# Concern: sample size
+# Where I'm worried {.dark}
 
-- 11 hand-written cases, ~61 with generated
-- 1 trial per case, cached re-runs
-- no error bars; 9/11 vs 10/11 is one case
+# The samples are tiny
 
-# Concern: the judge
+- 11 hand-written cases; about 60 with the generated ones
+- each case runs once, and re-runs come from cache
+- so 9/11 versus 10/11 is... one case. No error bars anywhere.
 
-- judge agreement with humans: never measured
-- one judge, no second opinion
-- GLM and Claude rows can be self-graded
+A full run costs about $3. Repeating everything ten times is lunch money —
+the problem is design, not budget.
 
-# Concern: gold labels
+# Nobody has checked the judge
 
-- hand-written cases: written by the prompt author
-- LA Fires + state-employee labels: made by AI
-- merge: no criteria defined anywhere, labels are guesses
+- we've never measured whether the judge agrees with a human
+- there's one judge and no second opinion
+- and in some rows, GLM is grading its own answers
 
-# Concern: what a fail means
+# The gold labels are shaky
+
+- I wrote the hand-written cases — and I wrote the prompt
+- the LA Fires and state-employee "gold" labels were made by another AI
+- and for merges, nobody has written down what should merge. The labels
+  are my guesses.
+
+# A fail doesn't tell you much
 
 ```
- fail = format miss  OR  task miss      (one bit, can't tell apart)
+ fail = bad formatting  OR  bad answer     (same bit)
 ```
 
-- today's 2 fails were formatting, not summarization
-- no baselines: trivial strategy? human score? unknown
+- this morning's two fails were formatting, not summarization
+- and there's no floor to stand on: what would always-guess-"no" score?
+  What would a person score? No idea.
 
-# Questions for Iza
+# What I'd love your take on
 
-1. How many cases / repeats before a model gap is real?
-2. Cheapest way to validate the judge?
-3. Adjudication protocol for merge labels?
-4. Parse-then-score to split format from ability?
-5. Held-out cases vs prompt overfitting?
-6. BERTScore / ROUGE worth adding?
+1. How many cases, and how many repeats, before a gap between two models
+   actually means something?
+2. What's the cheapest honest way to check the judge?
+3. If we want real merge labels, what would you do — written criteria
+   first, two annotators, agreement stats?
+4. Should we parse the answer first and score format separately from
+   ability?
+5. How do we keep tuning the prompt without quietly overfitting the suite?
+6. Are similarity metrics like BERTScore worth adding, or noise?
+
+If we only get to two of these: 1 and 2. Everything else sits on top of
+trustworthy scores.
 
 # Thanks!
