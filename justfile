@@ -7,10 +7,10 @@ set shell := ["bash", "-cu"]
 set dotenv-filename := ".env.local"
 
 # One fixed grader for every comparison recipe, so a score difference means the
-# model differed, not the judge. Needs TOGETHER_API_KEY. Override it per run,
+# model differed, not the judge. Needs HF_TOKEN. Override it per run,
 # for example to grade with Claude Opus 5.5 (needs ANTHROPIC_API_KEY):
 #   just grader=anthropic:messages:claude-opus-5-5 eval-matrix
-grader := "togetherai:zai-org/GLM-5.3"
+grader := "huggingface:chat:zai-org/GLM-5.3"
 
 # Which test suite the eval recipes run. The default is the hand-written
 # starter cases. To run the cases built from the catalog datasets instead
@@ -23,36 +23,36 @@ install:
     brew bundle install --file=Brewfile
     npm install
 
-# Run Anthropic Claude Sonnet 5.5, the default. Set ANTHROPIC_API_KEY and TOGETHER_API_KEY (grader).
+# Run Anthropic Claude Sonnet 5.5, the default. Set ANTHROPIC_API_KEY and HF_TOKEN (grader).
 eval:
     npx --yes promptfoo@latest eval -c {{config}} --filter-providers "claude-sonnet-5-5" --grader "{{grader}}"
 
-# Run Anthropic Claude Opus 5.5. Set ANTHROPIC_API_KEY and TOGETHER_API_KEY (grader).
+# Run Anthropic Claude Opus 5.5. Set ANTHROPIC_API_KEY and HF_TOKEN (grader).
 eval-opus:
     npx --yes promptfoo@latest eval -c {{config}} --filter-providers "claude-opus-5-5" --grader "{{grader}}"
 
-# Run Google Gemini 3.6 Flash only. Set GOOGLE_API_KEY and TOGETHER_API_KEY (grader).
+# Run Google Gemini 3.6 Flash only. Set GOOGLE_API_KEY and HF_TOKEN (grader).
 eval-gemini:
     npx --yes promptfoo@latest eval -c {{config}} --filter-providers "gemini-3.6-flash" --grader "{{grader}}"
 
-# Run OpenAI GPT-6 Luna only. Set OPENAI_API_KEY and TOGETHER_API_KEY (grader).
+# Run OpenAI GPT-6 Luna only. Set OPENAI_API_KEY and HF_TOKEN (grader).
 eval-openai:
     npx --yes promptfoo@latest eval -c {{config}} --filter-providers "gpt-6-luna" --grader "{{grader}}"
 
-# Run Together AI GLM-5.3 only. Set TOGETHER_API_KEY; the grader uses it too.
+# Run Together AI GLM-5.3 only. Set TOGETHER_API_KEY and HF_TOKEN (grader).
 # GLM judges its own answers here, so compare its rubric scores with care.
 eval-glm:
     npx --yes promptfoo@latest eval -c {{config}} --filter-providers "togetherai:zai-org/GLM-5.3$" --grader "{{grader}}"
 
-# Run Together AI GLM-5.3 Flash only. Set TOGETHER_API_KEY; the grader is its larger sibling GLM-5.3.
+# Run Together AI GLM-5.3 Flash only. Set TOGETHER_API_KEY and HF_TOKEN; the grader is its larger sibling GLM-5.3.
 eval-glm-flash:
     npx --yes promptfoo@latest eval -c {{config}} --filter-providers "togetherai:.*GLM-5.3-Flash" --grader "{{grader}}"
 
-# Run Together AI DeepSeek V4 Pro only. Set TOGETHER_API_KEY; the grader uses it too.
+# Run Together AI DeepSeek V4 Pro only. Set TOGETHER_API_KEY and HF_TOKEN (grader).
 eval-deepseek:
     npx --yes promptfoo@latest eval -c {{config}} --filter-providers "DeepSeek-V4" --grader "{{grader}}"
 
-# Run Together AI Kimi K3 only. Set TOGETHER_API_KEY; the grader uses it too.
+# Run Together AI Kimi K3 only. Set TOGETHER_API_KEY and HF_TOKEN (grader).
 eval-kimi:
     npx --yes promptfoo@latest eval -c {{config}} --filter-providers "Kimi-K3" --grader "{{grader}}"
 
@@ -66,19 +66,19 @@ eval-hf-glm:
 eval-hf-glm-flash:
     npx --yes promptfoo@latest eval -c {{config}} --filter-providers "huggingface:.*GLM-5.3-Flash" --grader "huggingface:chat:zai-org/GLM-5.3"
 
-# Run Qwen3.8 2.4T on Hugging Face's router only. Set HF_TOKEN and TOGETHER_API_KEY (grader).
+# Run Qwen3.8 2.4T on Hugging Face's router only. Set HF_TOKEN; the grader uses it too.
 eval-hf-qwen:
     npx --yes promptfoo@latest eval -c {{config}} --filter-providers "huggingface:.*Qwen3.8-2.4T" --grader "{{grader}}"
 
-# Run Qwen3.8 27B on Hugging Face's router only. Set HF_TOKEN and TOGETHER_API_KEY (grader).
+# Run Qwen3.8 27B on Hugging Face's router only. Set HF_TOKEN; the grader uses it too.
 eval-hf-qwen-27b:
     npx --yes promptfoo@latest eval -c {{config}} --filter-providers "huggingface:.*Qwen3.8-27B" --grader "{{grader}}"
 
-# Run Qwen3.6 35B A3B on Hugging Face's router only. Set HF_TOKEN and TOGETHER_API_KEY (grader).
+# Run Qwen3.6 35B A3B on Hugging Face's router only. Set HF_TOKEN; the grader uses it too.
 eval-hf-qwen36:
     npx --yes promptfoo@latest eval -c {{config}} --filter-providers "huggingface:.*Qwen3.6-35B" --grader "{{grader}}"
 
-# Run Apertus v1.5 70B on Hugging Face's router only. Set HF_TOKEN and TOGETHER_API_KEY (grader).
+# Run Apertus v1.5 70B on Hugging Face's router only. Set HF_TOKEN; the grader uses it too.
 eval-hf-apertus:
     npx --yes promptfoo@latest eval -c {{config}} --filter-providers "huggingface:.*Apertus" --grader "{{grader}}"
 
@@ -211,3 +211,10 @@ build-presentation FILE:
 
 # Rebuild the deck on how this repository works: presentations/common-evals.html.
 presentation: (build-presentation "presentations/common-evals.md")
+
+# Render the PlantUML sources in presentations/diagrams/ to SVG. Needs plantuml (Brewfile).
+diagrams:
+    plantuml -tsvg presentations/diagrams/*.puml
+
+# Rebuild the eval-rigor deck, rendering its diagrams first: presentations/eval-rigor.html.
+rigor-presentation: diagrams (build-presentation "presentations/eval-rigor.md")

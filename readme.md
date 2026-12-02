@@ -39,17 +39,17 @@ is not in it. A key exported in the shell wins over the file, which keeps
 one-off overrides working.
 
 Each `just` recipe selects one target provider. Every API-backed recipe grades
-with one fixed judge — GLM-5.3 on Together AI, set by the `grader` variable at
-the top of the [`justfile`](justfile) — so rubric scores are comparable across
-models: a score difference means the model differed, not the judge. All of
-these recipes therefore need `TOGETHER_API_KEY` in addition to the tested
-provider's key. An open-model judge keeps grading independent of the lab APIs
-under comparison; the trade-off is that GLM judges its own answers in the GLM
-rows, so prefer the exact-match columns there.
+with one fixed judge — GLM-5.3 on Hugging Face's router, set by the `grader`
+variable at the top of the [`justfile`](justfile) — so rubric scores are
+comparable across models: a score difference means the model differed, not the
+judge. All of these recipes therefore need `HF_TOKEN` in addition to the
+tested provider's key. An open-model judge keeps grading independent of the
+lab APIs under comparison; the trade-off is that GLM judges its own answers in
+the GLM rows, so prefer the exact-match columns there.
 
 The variable can also be overridden for one run. For example, grade with
 Claude Opus 5.5, which needs `ANTHROPIC_API_KEY` instead of
-`TOGETHER_API_KEY`:
+`HF_TOKEN`:
 
 ```sh
 just grader=anthropic:messages:claude-opus-5-5 eval-matrix
@@ -162,11 +162,12 @@ Apertus v1.5 70B, the Swiss AI Initiative's open model, runs only through the
 router — Together AI does not host the Apertus family. It is the hosted
 sibling of the 8B model the local recipes serve with llama-server.
 
-`eval-hf-glm` grades with the Hugging Face-served GLM-5.3 rather than the
-fixed grader, so it runs on `HF_TOKEN` alone with no Together AI key. The cost
-of that convenience is self-grading: its rubric scores reflect GLM's agreement
-with its own answers and are not comparable with the other recipes' scores.
-Use the matrix for comparable rows.
+`eval-hf-glm` pins its grader to the Hugging Face-served GLM-5.3, which is now
+also the default grader, so it runs on `HF_TOKEN` alone. It self-grades: its
+rubric scores reflect GLM's agreement with its own answers and are not
+comparable with the other recipes' scores. The same caveat applies to the
+Hugging Face GLM-5.3 row of any matrix run under the default grader. Use the
+exact-match columns for those rows.
 
 The other exceptions to the fixed grader are `eval-generated`, whose default
 model (`hf-glm-5.3`) self-grades exactly like `eval-hf-glm`, and the local runs
@@ -180,7 +181,7 @@ classification labels and merge decisions never depend on the grader.
 `eval-matrix` runs the comparison providers — both Claude tiers, GPT-6 Luna,
 Gemini 3.6 Flash, and the Together AI open models — over the same cases in one
 run and writes `results/matrix.json`. The grader's key is required
-(`TOGETHER_API_KEY` by default). Every provider key is optional: the recipe
+(`HF_TOKEN` by default). Every provider key is optional: the recipe
 skips any model whose key (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`,
 `GOOGLE_API_KEY`, `TOGETHER_API_KEY`, `HF_TOKEN`) is not set and says so:
 
@@ -250,7 +251,7 @@ Grading is about three quarters of the bill, because every result gets two
 GLM-5.3 rubric calls. To cut it by about 90%, grade with the Flash tier:
 
 ```sh
-just grader=togetherai:zai-org/GLM-5.3-Flash eval-all
+just grader=huggingface:chat:zai-org/GLM-5.3-Flash eval-all
 ```
 
 The trade-off is a weaker judge; the exact-match columns are unaffected.

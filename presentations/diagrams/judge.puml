@@ -1,0 +1,21 @@
+@startuml judge
+skinparam shadowing false
+skinparam defaultFontName Roboto
+skinparam componentStyle rectangle
+skinparam ArrowColor #444444
+skinparam rectangleBorderColor #444444
+left to right direction
+
+rectangle "Claude Sonnet / Opus" as claude
+rectangle "GPT-6 Luna" as gpt
+rectangle "Gemini 3.6 Flash" as gemini
+rectangle "Qwen / Kimi / DeepSeek / Apertus" as open
+rectangle "GLM-5.3" as glm
+rectangle "judge\nGLM-5.3 on Hugging Face" as judge #eeeeee
+
+claude --> judge
+gpt --> judge
+gemini --> judge
+open --> judge
+glm --> judge : judges itself:\ntrust exact-match only
+@enduml

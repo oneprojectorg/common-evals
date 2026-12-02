@@ -1,6 +1,6 @@
 # Catalog of participatory budgeting (PB) and civic-input datasets.
 #
-# Each entry describes one source and the files `scripts/download.py` fetches
+# Each entry describes one source and the files `scripts/download.ts` fetches
 # into data/raw/<id>/. The entries follow the dataset review of 2026-10-08
 # ("PB and civic-input datasets: one-table summary") and were re-verified
 # against the live sources on 2026-10-20.

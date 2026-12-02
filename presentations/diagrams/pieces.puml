@@ -1,0 +1,23 @@
+@startuml pieces
+skinparam shadowing false
+skinparam defaultFontName Roboto
+skinparam componentStyle rectangle
+skinparam ArrowColor #444444
+skinparam rectangleBorderColor #444444
+
+rectangle "justfile\n<size:11>recipes: model, judge, keys</size>" as justfile
+rectangle "promptfooconfig.yaml\n<size:11>14 providers + prices, rubric</size>" as config
+rectangle "prompts/proposal-assistant.txt\n<size:11>one template: {{task}}, {{input}}</size>" as prompt
+rectangle "tests/*.yaml\n<size:11>11 hand-written cases</size>" as tests
+rectangle "tests/generated/*.yaml\n<size:11>~50 cases from real PB data</size>" as generated
+rectangle "scripts/*.ts\n<size:11>download, build-cases,</size>\n<size:11>export-scores, report-costs</size>" as scripts
+rectangle "results/matrix.json\n<size:11>one run, all models</size>" as results
+
+justfile --> config : runs promptfoo with
+config --> prompt
+config --> tests
+config --> generated
+scripts --> generated : build
+config --> results : writes
+scripts --> results : scores.csv, $
+@enduml

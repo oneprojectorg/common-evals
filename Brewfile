@@ -21,6 +21,10 @@ brew "llama.cpp"
 # of HTTP support does not matter.
 brew "pandoc"
 
+# Renders the PlantUML diagram sources in presentations/diagrams/ to SVG for
+# `just rigor-presentation`. Pulls in a Java runtime.
+brew "plantuml"
+
 # The One Project typefaces the deck theme uses. Without them the slides fall
 # back to a system sans and serif.
 cask "font-roboto"

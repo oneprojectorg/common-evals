@@ -6,6 +6,26 @@ dataset review of 2026-10-08 and was re-checked against the live sources on
 2026-10-20. `scripts/download.ts` reads the catalog and saves files under
 `data/raw/<id>/`, which git ignores.
 
+## How it works
+
+The pipeline has three stages:
+
+1. **Catalog.** Each entry in `catalog.yaml` records where a dataset's files
+   live, whether a script may fetch them (`access`), what residents wrote
+   (`resident_text`), and what that text was reduced to and by whom
+   (`compressed`). That last pair is the point: the resident text can serve
+   as a case input, and the staff or AI compression as its expected output.
+2. **Download.** `just download <id>` fetches the public files into
+   `data/raw/<id>/` and writes a manifest with the size, hash, and fetch time
+   of each file. Datasets a script cannot fetch are skipped with a note that
+   says what a person must do.
+3. **Build.** `just build-cases` samples rows from the downloaded files into
+   Promptfoo cases under `tests/generated/`: the resident text becomes
+   `{{input}}`, and the dataset's label or reference summary becomes the
+   check. Sampling is seeded, so the same seed yields the same cases.
+
+The rest of this file covers each stage in detail.
+
 ## Download
 
 Install the script dependencies once, then download by catalog id:
@@ -81,15 +101,18 @@ Office of Data and Innovation is pending.
 ```sh
 just build-cases                  # every builder whose data is present
 just build-cases --per-label 3 --seed 7 cambridge-classification
-just eval-generated               # run the generated cases on llama-server
+just eval-generated               # run the generated cases on HF GLM-5.3
 ```
 
 `build-cases` also writes `promptfooconfig.generated.yaml`, a copy of the main
 config whose tests are the generated files. Promptfoo merges the prompts of
 two configs passed together and runs every case twice, so the generated cases
-get a config of their own. `eval-generated` uses the local llama-server for
-both target and grader, like `eval-local`, so start it with `just serve-apertus`
-first. Pass the config to any other `promptfoo eval` command with `-c`.
+get a config of their own. `eval-generated` runs GLM-5.3 on Hugging Face's
+router by default (`HF_TOKEN`, self-graded) and accepts model names, for
+example `just eval-generated sonnet deepseek`; `just eval-generated local`
+uses llama-server for both target and grader, so start it with
+`just serve-apertus` first. Pass the config to any other `promptfoo eval`
+command with `-c`.
 
 | Builder | Dataset | Task | Check |
 | --- | --- | --- | --- |
@@ -97,10 +120,101 @@ first. Pass the config to any other `promptfoo eval` command with `-c`.
 | `la-fires-classification` | `engaged-ca-la-fires` | Pick the AI-assigned topic for a comment | `contains` the topic, plus a rubric |
 | `state-employees-summarization` | `engaged-ca-state-employees` | State the idea in a comment | Rubric against the published `IDEA_TEXT` |
 
-The builders sample a fixed number of rows per label with a seeded generator,
-so the same seed produces the same cases. Generated cases use the `task`,
-`input`, and `categories` variables of the hand-written tests and run through
-the same prompt.
+### How a row becomes a case
+
+Every case fills the same `{{task}}`, `{{input}}`, and (for classification)
+`{{categories}}` variables as the hand-written tests, so
+`prompts/proposal-assistant.txt` serves them unchanged. A builder reads one
+CSV, filters its rows, picks the columns below, and never reads a name
+column.
+
+**`cambridge-classification`**, from `cambridge-pb/ideas.csv`:
+
+- Keeps only the latest `PB Cycle` (PB13 today) and drops rows with an empty
+  `Project Description`. One cycle keeps the label list one a single real
+  decision configured; see Known issues for what that excludes.
+- The label is `Committee`. The `{{categories}}` list is that cycle's
+  distinct committees, sorted (four in PB13).
+- `{{input}}` is `Title: <Project Title>` and `Summary: <Project
+  Description>`, the same shape as the hand-written cases.
+- Checks: `contains "CLASSIFICATION: <Committee>"`, plus a rubric asking for
+  a reason grounded in the text.
+
+**`la-fires-classification`**, from
+`engaged-ca-la-fires/wildfire_agenda_setting_comments.csv`:
+
+- The label is `TOPIC`, assigned by the state's AI clustering, so a pass
+  means agreement with that clustering, not correctness.
+- `{{categories}}` is every distinct `TOPIC` in the file, sorted (eleven).
+- `{{input}}` is `Comment: <COMMENT>`. Checks match Cambridge.
+
+**`state-employees-summarization`**, from
+`engaged-ca-state-employees/State_employees_all_ideas.csv`, where each row is
+one extracted idea linked to its source comment:
+
+- Keeps rows with both `COMMENT` and `IDEA_TEXT`, then keeps only comments
+  with exactly one extracted idea, so the reference is unambiguous. This
+  drops the hard multi-idea comments; see Known issues.
+- `{{input}}` is `Comment: <COMMENT>`; the task asks for the concrete idea
+  in one or two sentences.
+- The only check is a rubric: state the same idea as the published
+  `IDEA_TEXT`, with no added proposals and no dropped essential detail.
+  There is no exact-match column for this task.
+- The first entry of `IDEA_MAIN_THEMES_LIST` spreads the sample across
+  themes; it does not appear in the case.
+
+One real row, end to end. The ideas file holds:
+
+```csv
+IDEA_COMMENT_ID,COMMENT,IDEA_TEXT,...
+4597,"Utilizing SharePoint sites to house and share project files ...","Use SharePoint sites to store and share project files ..."
+```
+
+and the builder writes:
+
+```yaml
+- description: "State employee comment 4597: extract the idea"
+  vars:
+    task: Summarize the comment as one or two sentences stating the concrete idea it proposes.
+    input: "Comment: Utilizing SharePoint sites to house and share project files ..."
+  assert:
+    - type: llm-rubric
+      value: 'States the same idea as this reference, ...: "Use SharePoint sites to store and share project files ..."'
+```
+
+### Sampling
+
+`samplePerLabel` groups the filtered rows by label, sorts the label values,
+shuffles each group with a seeded generator (mulberry32), and takes up to
+`--per-label` rows from each (default 2, seed 1). The same seed always yields
+the same cases; rows with an empty label are dropped. Each output file's
+header records the seed and per-label count. With the defaults the three
+builders produce 8, 22, and 20 cases: 50 in all.
+
+## Known issues
+
+Review of 2026-12-01. These are limits of the current generator, not of the
+datasets.
+
+- **Label-prefix false positives.** The classification check is
+  `contains: "CLASSIFICATION: <label>"`. When one real label is a prefix of
+  another, a wrong answer with the longer label passes the shorter label's
+  check. The labels come straight from the data, so a new dataset can
+  introduce this silently. An equality check on the first line would close it.
+- **The summarization builder samples the easy stratum.** It keeps only
+  comments with exactly one extracted idea, so the reference is unambiguous.
+  The cost is that multi-idea comments, where summarization is hardest, never
+  appear in the suite.
+- **Cambridge uses the latest cycle only**, for both the rows and the
+  committee list. That matches how one real decision configures its
+  categories, but it never tests other cycles' label sets.
+- **No merge builder.** The catalog marks Toulouse (public) and Barcelona
+  (blocked) as merge-candidate sources, and merge is the task with no ground
+  truth at all, but no builder exists yet.
+- **Zip extraction flattens paths.** `download.ts` writes every archive entry
+  by its basename, so an archive with the same file name in two directories
+  would silently overwrite one. The cataloged archives are safe today; check
+  this when adding a dataset that ships a zip.
 
 ## Add a dataset
 
