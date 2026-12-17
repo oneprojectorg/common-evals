@@ -81,12 +81,21 @@ providers:
   - id: huggingface:chat:swiss-ai/Apertus-v1.5-70B
     label: Hugging Face Apertus v1.5 70B
     config: { showThinking: false, inputCost: 8.2e-7, outputCost: 2.92e-6 }
-  # Inkling 2 Small on the router: same checkpoint as the Together AI row, so
-  # a difference between the two rows shows the hosting, not the model. The
-  # cheapest live route (DeepInfra, fp4) sets the cost floor, checked 2026-11.
+  # Thinking Machines' Inkling family on the router. Inkling 2 Small is the
+  # same checkpoint as the Together AI row, so a difference between the two
+  # rows shows the hosting, not the model. Prices are the cheapest live
+  # route, a floor, checked 2026-12-17: Inkling 2 Small on Cloudflare and
+  # Prime Intellect (seven routes), Inkling 2 Mini on Prime Intellect (five),
+  # and the full Inkling on Modal, its only route.
   - id: huggingface:chat:thinkingmachines/Inkling-2-Small
     label: Hugging Face Inkling 2 Small
-    config: { showThinking: false, inputCost: 2.85e-7, outputCost: 9.5e-7 }
+    config: { showThinking: false, inputCost: 1.5e-7, outputCost: 5.0e-7 }
+  - id: huggingface:chat:thinkingmachines/Inkling-2-Mini
+    label: Hugging Face Inkling 2 Mini
+    config: { showThinking: false, inputCost: 6.0e-8, outputCost: 2.4e-7 }
+  - id: huggingface:chat:thinkingmachines/Inkling
+    label: Hugging Face Inkling
+    config: { showThinking: false, inputCost: 1.2e-6, outputCost: 5.0e-6 }
   # Kimi K3 on the router: same checkpoint as the Together AI row. Fourteen
   # live routes; Relace's is the cheapest, checked 2026-12, so treat it as a floor.
   - id: huggingface:chat:moonshotai/Kimi-K3

@@ -158,6 +158,8 @@ just eval-hf-qwen-27b  # Qwen3.8 27B
 just eval-hf-qwen36    # Qwen3.6 35B A3B
 just eval-hf-apertus   # Apertus v1.5 70B
 just eval-hf-inkling   # Inkling 2 Small, graded by GLM-5.3 on the router
+just eval-hf-inkling-mini  # Inkling 2 Mini
+just eval-hf-inkling-full  # Inkling, the full model (Modal is its only route)
 just eval-hf-kimi      # Kimi K3
 just eval-hf-mistral   # Mistral Large 4
 ```
@@ -298,6 +300,9 @@ the top of the [`justfile`](justfile):
 | Kimi K3 | Hugging Face's router |
 | GLM-5.3 Flash | Hugging Face's router |
 | Mistral Large 4 | Hugging Face's router |
+| Inkling (Thinking Machines) | Hugging Face's router |
+| Inkling 2 Small | Hugging Face's router |
+| Inkling 2 Mini | Hugging Face's router |
 
 Apertus v1.5 70B is out of the set: no router provider served it on
 2026-12-17. The set needs `ANTHROPIC_API_KEY` and `HF_TOKEN`. When a key is missing,
@@ -318,7 +323,10 @@ just publish_models="claude-opus-5-5|DeepSeek-V4" publish    # another set
 `runs/<id>/scores.csv`. The id is the eval's start time in UTC. `run.json`
 holds the per-model scores and costs, each case's outputs, and the grader's
 reasons. It leaves out the raw Promptfoo file, which carries HTTP headers and
-local paths. To publish an earlier `results/matrix.json` without a new eval,
+local paths. When the grader gives no usable verdict on every check a result
+failed ("No output", an echoed reply format, or unparseable JSON), the site
+and `scores.csv` count that result as not graded, apart from the pass rate.
+To publish an earlier `results/matrix.json` without a new eval,
 run `just save-run` and commit the directory it prints.
 
 A push to `main` that changes `runs/` or `site/` starts

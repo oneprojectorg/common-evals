@@ -11,12 +11,16 @@ export interface ScoreRow {
 	task: string;
 	success: boolean;
 	score: number;
+	/** The grader gave no usable verdict on every check this result failed. */
+	ungraded: boolean;
 }
 
+/** Graded results only; ungraded ones are counted apart, not as failures. */
 export interface Aggregate {
 	cases: number;
 	passes: number;
 	scoreSum: number;
+	ungraded: number;
 }
 
 export interface ModelCost {
@@ -57,12 +61,33 @@ export const itemVars = (item: ResultItem): Record<string, unknown> => {
 	return (item.vars ?? testCase.vars ?? {}) as Record<string, unknown>;
 };
 
+// A grader check that failed because the grader gave no usable verdict: no
+// reply (it spent its token budget reasoning), the reply-format template echoed
+// back ("string"), or JSON Promptfoo could not parse. Keep in step with
+// GRADER_ERROR in site/plugins/eval_runs.py.
+const GRADER_ERROR = /^(no output|string|null|could not extract json.*|)$/is;
+const MODEL_GRADED = new Set(["llm-rubric", "model-graded-closedqa", "factuality", "g-eval"]);
+
+/** True when every check the result failed is a model-graded check the grader could not judge. */
+export const isUngraded = (item: ResultItem): boolean => {
+	const grading = (item.gradingResult ?? {}) as Record<string, unknown>;
+	const failed = ((grading.componentResults ?? []) as Record<string, unknown>[]).filter((comp) => !comp.pass);
+	return (
+		failed.length > 0 &&
+		failed.every((comp) => {
+			const type = String((comp.assertion as Record<string, unknown> | undefined)?.type ?? "");
+			return MODEL_GRADED.has(type) && GRADER_ERROR.test(String(comp.reason ?? "").trim());
+		})
+	);
+};
+
 export const scoreRows = (items: ResultItem[]): ScoreRow[] =>
 	items.map((item) => ({
 		model: modelName(item),
 		task: taskLabel(String(itemVars(item).task ?? "")),
 		success: Boolean(item.success),
 		score: Number(item.score ?? 0),
+		ungraded: isUngraded(item),
 	}));
 
 /** Per model and task, plus an "all" task per model, keyed `model\0task`. */
@@ -71,11 +96,15 @@ export const aggregateScores = (rows: ScoreRow[]): Map<string, Aggregate> => {
 	for (const row of rows) {
 		for (const task of [row.task, "all"]) {
 			const key = `${row.model}\u0000${task}`;
-			const group = groups.get(key) ?? { cases: 0, passes: 0, scoreSum: 0 };
+			const group = groups.get(key) ?? { cases: 0, passes: 0, scoreSum: 0, ungraded: 0 };
+			groups.set(key, group);
+			if (row.ungraded) {
+				group.ungraded += 1;
+				continue;
+			}
 			group.cases += 1;
 			if (row.success) group.passes += 1;
 			group.scoreSum += row.score;
-			groups.set(key, group);
 		}
 	}
 	return groups;
@@ -83,21 +112,22 @@ export const aggregateScores = (rows: ScoreRow[]): Map<string, Aggregate> => {
 
 const csvField = (value: string): string => (/[",\n]/.test(value) ? `"${value.replaceAll('"', '""')}"` : value);
 
-/** model,task,cases,passes,pass_rate,mean_score rows for the rubric spreadsheet. */
+/** model,task,cases,passes,pass_rate,mean_score,ungraded rows for the rubric spreadsheet; cases counts graded results. */
 export const scoresCsv = (rows: ScoreRow[]): string => {
 	const groups = aggregateScores(rows);
-	const lines = ["model,task,cases,passes,pass_rate,mean_score"];
+	const lines = ["model,task,cases,passes,pass_rate,mean_score,ungraded"];
 	for (const key of [...groups.keys()].sort()) {
 		const [model, task] = key.split("\u0000");
-		const { cases, passes, scoreSum } = groups.get(key)!;
+		const { cases, passes, scoreSum, ungraded } = groups.get(key)!;
 		lines.push(
 			[
 				csvField(model),
 				task,
 				String(cases),
 				String(passes),
-				(passes / cases).toFixed(3),
-				(scoreSum / cases).toFixed(3),
+				cases ? (passes / cases).toFixed(3) : "",
+				cases ? (scoreSum / cases).toFixed(3) : "",
+				String(ungraded),
 			].join(","),
 		);
 	}

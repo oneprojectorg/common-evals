@@ -127,7 +127,7 @@ const main = async (): Promise<number> => {
 			tasks.flatMap((task) => {
 				const group = groups.get(`${name}\u0000${task}`);
 				if (!group) return [];
-				return [[task, { cases: group.cases, passes: group.passes, meanScore: round(group.scoreSum / group.cases, 3) }]];
+				return [[task, { cases: group.cases, passes: group.passes, meanScore: round(group.scoreSum / (group.cases || 1), 3), ungraded: group.ungraded }]];
 			}),
 		);
 		const latencies = latency.get(name) ?? [];
@@ -136,7 +136,8 @@ const main = async (): Promise<number> => {
 			name,
 			cases: all.cases,
 			passes: all.passes,
-			meanScore: round(all.scoreSum / all.cases, 3),
+			meanScore: round(all.scoreSum / (all.cases || 1), 3),
+			ungraded: all.ungraded,
 			tasks: byTask,
 			meanLatencyMs: latencies.length ? Math.round(latencies.reduce((sum, value) => sum + value, 0) / latencies.length) : null,
 			cached: cachedCount.get(name) ?? 0,
