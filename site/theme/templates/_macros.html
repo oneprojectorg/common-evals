@@ -15,7 +15,7 @@
 {# Models down the side, tasks across: pass rate with the mean score under it. #}
 {% macro matrix(run) -%}
 <div class="table-wrap">
-<table class="matrix">
+<table class="pure-table pure-table-horizontal matrix">
   <thead>
     <tr>
       <th scope="col">Model</th>
@@ -42,7 +42,8 @@
         <span class="rate">{{ pct(model.passes, model.cases) }}</span>
         <span class="sub">{{ model.passes }}/{{ model.cases }} · {{ "%.2f"|format(model.meanScore) }}</span>
       </td>
-      <td class="num">{{ "%.1f"|format(model.meanLatencyMs / 1000) }}s</td>
+      {# Cached answers carry no real latency; older runs stored 0 for them. #}
+      <td class="num">{% if model.meanLatencyMs %}{{ "%.1f"|format(model.meanLatencyMs / 1000) }}s{% if model.cached %}<span class="sub">{{ model.cached }} cached</span>{% endif %}{% else %}<span class="muted" title="Every answer came from Promptfoo's cache">cached</span>{% endif %}</td>
       <td class="num">${{ "%.4f"|format(model.cost.total) }}{% if model.cost.unpriced %}<span class="sub" title="{{ model.cost.unpriced }} result(s) have no provider price">grading only</span>{% endif %}</td>
     </tr>
     {% endfor %}
