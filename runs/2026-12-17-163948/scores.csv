@@ -1,0 +1,21 @@
+model,task,cases,passes,pass_rate,mean_score
+Anthropic Claude Opus 5.5,all,11,11,1.000,1.000
+Anthropic Claude Opus 5.5,classification,4,4,1.000,1.000
+Anthropic Claude Opus 5.5,merge,3,3,1.000,1.000
+Anthropic Claude Opus 5.5,summarization,4,4,1.000,1.000
+Anthropic Claude Sonnet 5.5,all,11,10,0.909,0.985
+Anthropic Claude Sonnet 5.5,classification,4,4,1.000,1.000
+Anthropic Claude Sonnet 5.5,merge,3,3,1.000,1.000
+Anthropic Claude Sonnet 5.5,summarization,4,3,0.750,0.958
+Hugging Face GLM-5.3 Flash,all,11,11,1.000,1.000
+Hugging Face GLM-5.3 Flash,classification,4,4,1.000,1.000
+Hugging Face GLM-5.3 Flash,merge,3,3,1.000,1.000
+Hugging Face GLM-5.3 Flash,summarization,4,4,1.000,1.000
+Hugging Face Kimi K3,all,11,11,1.000,1.000
+Hugging Face Kimi K3,classification,4,4,1.000,1.000
+Hugging Face Kimi K3,merge,3,3,1.000,1.000
+Hugging Face Kimi K3,summarization,4,4,1.000,1.000
+Hugging Face Mistral Large 4,all,11,11,1.000,1.000
+Hugging Face Mistral Large 4,classification,4,4,1.000,1.000
+Hugging Face Mistral Large 4,merge,3,3,1.000,1.000
+Hugging Face Mistral Large 4,summarization,4,4,1.000,1.000

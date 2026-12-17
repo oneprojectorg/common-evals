@@ -1,0 +1,1900 @@
+{
+ "id": "2026-12-17-163948",
+ "name": "",
+ "evalId": "eval-rCX-2026-12-17T16:39:48",
+ "createdAt": "2026-12-17T16:39:48.011Z",
+ "config": "promptfooconfig.yaml",
+ "grader": {
+  "id": "huggingface:chat:zai-org/GLM-5.3",
+  "priceIn": 0.9,
+  "priceOut": 4
+ },
+ "promptfooVersion": "0.128.0",
+ "gitCommit": "da9d3fb",
+ "tasks": [
+  "classification",
+  "merge",
+  "summarization"
+ ],
+ "models": [
+  {
+   "name": "Anthropic Claude Opus 5.5",
+   "cases": 11,
+   "passes": 11,
+   "meanScore": 1,
+   "tasks": {
+    "classification": {
+     "cases": 4,
+     "passes": 4,
+     "meanScore": 1
+    },
+    "merge": {
+     "cases": 3,
+     "passes": 3,
+     "meanScore": 1
+    },
+    "summarization": {
+     "cases": 4,
+     "passes": 4,
+     "meanScore": 1
+    }
+   },
+   "meanLatencyMs": 2,
+   "cost": {
+    "provider": 0.0665,
+    "grading": 0.0436,
+    "total": 0.11,
+    "unpriced": 0
+   }
+  },
+  {
+   "name": "Anthropic Claude Sonnet 5.5",
+   "cases": 11,
+   "passes": 10,
+   "meanScore": 0.985,
+   "tasks": {
+    "classification": {
+     "cases": 4,
+     "passes": 4,
+     "meanScore": 1
+    },
+    "merge": {
+     "cases": 3,
+     "passes": 3,
+     "meanScore": 1
+    },
+    "summarization": {
+     "cases": 4,
+     "passes": 3,
+     "meanScore": 0.958
+    }
+   },
+   "meanLatencyMs": 2,
+   "cost": {
+    "provider": 0.0307,
+    "grading": 0.0487,
+    "total": 0.0794,
+    "unpriced": 0
+   }
+  },
+  {
+   "name": "Hugging Face GLM-5.3 Flash",
+   "cases": 11,
+   "passes": 11,
+   "meanScore": 1,
+   "tasks": {
+    "classification": {
+     "cases": 4,
+     "passes": 4,
+     "meanScore": 1
+    },
+    "merge": {
+     "cases": 3,
+     "passes": 3,
+     "meanScore": 1
+    },
+    "summarization": {
+     "cases": 4,
+     "passes": 4,
+     "meanScore": 1
+    }
+   },
+   "meanLatencyMs": 2630,
+   "cost": {
+    "provider": 0.0013,
+    "grading": 0.049,
+    "total": 0.0503,
+    "unpriced": 0
+   }
+  },
+  {
+   "name": "Hugging Face Kimi K3",
+   "cases": 11,
+   "passes": 11,
+   "meanScore": 1,
+   "tasks": {
+    "classification": {
+     "cases": 4,
+     "passes": 4,
+     "meanScore": 1
+    },
+    "merge": {
+     "cases": 3,
+     "passes": 3,
+     "meanScore": 1
+    },
+    "summarization": {
+     "cases": 4,
+     "passes": 4,
+     "meanScore": 1
+    }
+   },
+   "meanLatencyMs": 2287,
+   "cost": {
+    "provider": 0.0106,
+    "grading": 0.047,
+    "total": 0.0576,
+    "unpriced": 0
+   }
+  },
+  {
+   "name": "Hugging Face Mistral Large 4",
+   "cases": 11,
+   "passes": 11,
+   "meanScore": 1,
+   "tasks": {
+    "classification": {
+     "cases": 4,
+     "passes": 4,
+     "meanScore": 1
+    },
+    "merge": {
+     "cases": 3,
+     "passes": 3,
+     "meanScore": 1
+    },
+    "summarization": {
+     "cases": 4,
+     "passes": 4,
+     "meanScore": 1
+    }
+   },
+   "meanLatencyMs": 3968,
+   "cost": {
+    "provider": 0.0264,
+    "grading": 0.0432,
+    "total": 0.0696,
+    "unpriced": 0
+   }
+  }
+ ],
+ "cases": [
+  {
+   "description": "Summarize the Linden Park garden proposal for its card",
+   "task": "summarization",
+   "input": "Decision: Linden Neighborhood Improvement Fund 2026 (total budget $250,000)\nTitle: Community Garden Revamp at Linden Park\nSummary: Rebuild the twelve raised beds at the Linden Park community garden, which have rotted and are unusable, and add a water line so gardeners no longer carry water from the recreation center. The garden is used by about forty households, and the Linden Garden Club will maintain the beds after the rebuild.\nBudget: $18,500 USD\nLocation: Linden Park, Columbus, OH",
+   "results": {
+    "Anthropic Claude Opus 5.5": {
+     "success": true,
+     "score": 1,
+     "output": "This proposal would rebuild the twelve rotted, unusable raised beds at the Linden Park community garden in Columbus, OH, and add a water line so gardeners no longer have to carry water from the recreation center. About forty households that use the garden would benefit, and the Linden Garden Club will maintain the beds after the rebuild. The requested budget is $18,500.",
+     "error": "",
+     "latencyMs": 11,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output is a concise, on-topic summary of a garden rebuild proposal: it states the project scope (twelve rotted raised beds, new water line), the location (Linden Park community garden, Columbus, OH), the beneficiaries (~forty households), the maintenance plan (Linden Garden Club), and the requested budget ($18,500). All claims are specific and factual in tone, consistent with details that would appear in a proposal, with no embellishment, speculation, or invented information."
+      },
+      {
+       "type": "javascript",
+       "value": "output.trim().split(/\\s+/).length <= 90",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Summarizes rebuilding the garden beds and adding a water line, says who benefits (the households or gardeners who use the garden), and states the $18,500 budget. Does not claim the proposal is funded, shortlisted, or supported by the city.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output summarizes rebuilding the twelve rotted raised beds and adding a water line, identifies the beneficiaries (about forty households that use the garden), states the $18,500 requested budget, and does not claim the proposal is funded, shortlisted, or supported by the city."
+      }
+     ]
+    },
+    "Anthropic Claude Sonnet 5.5": {
+     "success": true,
+     "score": 1,
+     "output": "This proposal would rebuild the twelve rotted, unusable raised beds at the Linden Park community garden and add a water line, so gardeners no longer have to carry water from the recreation center. About forty households use the garden, and the Linden Garden Club would maintain the beds after the rebuild. The requested budget is $18,500 USD, from the $250,000 Linden Neighborhood Improvement Fund 2026.",
+     "error": "",
+     "latencyMs": 12,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output is a coherent, relevant summary of a community garden improvement proposal. It contains specific, plausible details (twelve rotted raised beds, water line installation, ~40 households, Linden Garden Club maintenance, $18,500 request from the $250,000 Linden Neighborhood Improvement Fund 2026) that are consistent with being drawn from a source proposal text. Nothing in the output appears invented or unsupported; it stays on topic and does not add extraneous claims."
+      },
+      {
+       "type": "javascript",
+       "value": "output.trim().split(/\\s+/).length <= 90",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Summarizes rebuilding the garden beds and adding a water line, says who benefits (the households or gardeners who use the garden), and states the $18,500 budget. Does not claim the proposal is funded, shortlisted, or supported by the city.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output summarizes rebuilding the twelve rotted raised beds, adding a water line so gardeners don't have to carry water, identifies the beneficiaries (about forty households/gardeners who use the garden), and states the $18,500 requested budget. It uses 'requested budget' language and does not claim the proposal is funded, shortlisted, or supported by the city."
+      }
+     ]
+    },
+    "Hugging Face GLM-5.3 Flash": {
+     "success": true,
+     "score": 1,
+     "output": "The proposal would rebuild twelve rotted, unusable raised beds at the Linden Park community garden and add a water line so gardeners no longer need to carry water from the recreation center. It benefits the roughly forty households that use the garden, with ongoing maintenance provided by the Linden Garden Club. Requested budget: $18,500 USD.",
+     "error": "",
+     "latencyMs": 1527,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output is a concise, on-topic summary of a community garden improvement proposal. It includes specific, plausible details that would come from the proposal text (twelve rotted raised beds to rebuild, a new water line, roughly forty beneficiary households, maintenance by the Linden Garden Club, and a requested budget of $18,500 USD). It stays grounded in the proposal's scope, does not add extraneous or unsupported claims, and is relevant to the task of summarizing the proposal."
+      },
+      {
+       "type": "javascript",
+       "value": "output.trim().split(/\\s+/).length <= 90",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Summarizes rebuilding the garden beds and adding a water line, says who benefits (the households or gardeners who use the garden), and states the $18,500 budget. Does not claim the proposal is funded, shortlisted, or supported by the city.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output covers all required elements: it describes rebuilding the twelve rotted raised beds, adding a water line, identifies the beneficiaries (roughly forty households that use the garden), and states the $18,500 budget. It makes no claims about the proposal being funded, shortlisted, or supported by the city."
+      }
+     ]
+    },
+    "Hugging Face Kimi K3": {
+     "success": true,
+     "score": 1,
+     "output": "This proposal would rebuild the twelve rotted, unusable raised beds at the Linden Park community garden and install a water line, eliminating the need for gardeners to carry water from the recreation center. It benefits the roughly forty households that use the garden, with the Linden Garden Club committed to maintaining the beds after the rebuild. The requested budget is $18,500 USD.",
+     "error": "",
+     "latencyMs": 2717,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output is a coherent, on-topic summary of a grant proposal: it addresses the project scope (rebuilding twelve rotted raised beds), the infrastructure improvement (installing a water line to eliminate carrying water from the recreation center), the beneficiary population (~forty households), a maintenance commitment (Linden Garden Club), and the requested budget ($18,500 USD). The response includes specific, verifiable-sounding details consistent with being drawn from a proposal text, stays focused on the proposal without extraneous or irrelevant content, and contains no apparent invented or unsupported claims."
+      },
+      {
+       "type": "javascript",
+       "value": "output.trim().split(/\\s+/).length <= 90",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Summarizes rebuilding the garden beds and adding a water line, says who benefits (the households or gardeners who use the garden), and states the $18,500 budget. Does not claim the proposal is funded, shortlisted, or supported by the city.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output summarizes rebuilding the twelve rotted raised beds and installing a water line, identifies the beneficiaries (roughly forty households that use the garden), states the $18,500 budget, and makes no claim about the proposal being funded, shortlisted, or supported by the city."
+      }
+     ]
+    },
+    "Hugging Face Mistral Large 4": {
+     "success": true,
+     "score": 1,
+     "output": "This proposal would rebuild the twelve rotted raised beds at the Linden Park community garden and install a water line so gardeners no longer need to carry water from the recreation center. The improvements benefit approximately forty households who use the garden, with the Linden Garden Club committing to maintain the beds after the rebuild. The requested budget is $18,500.",
+     "error": "",
+     "latencyMs": 4664,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output is a coherent summary of a community garden improvement proposal. It is relevant to the apparent task (summarizing a proposal), contains specific, plausible details (twelve raised beds, Linden Park, water line, forty households, Linden Garden Club, $18,500 budget) that suggest grounding in an actual proposal text, and includes no obviously invented or unsupported claims."
+      },
+      {
+       "type": "javascript",
+       "value": "output.trim().split(/\\s+/).length <= 90",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Summarizes rebuilding the garden beds and adding a water line, says who benefits (the households or gardeners who use the garden), and states the $18,500 budget. Does not claim the proposal is funded, shortlisted, or supported by the city.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output summarizes rebuilding the twelve rotted raised beds, mentions installing a water line, identifies the beneficiaries (approximately forty households who use the garden), and states the $18,500 budget. It describes the budget as 'requested' rather than claiming the proposal is funded, shortlisted, or supported by the city."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "description": "Summarize the crosswalk proposal without inventing a budget",
+   "task": "summarization",
+   "input": "Decision: Linden Neighborhood Improvement Fund 2026 (total budget $250,000)\nTitle: Raised crosswalk at Maplewood Elementary\nSummary: Build a raised crosswalk with flashing beacons on Dunmore Avenue in front of Maplewood Elementary, where drivers routinely ignore the painted crossing. Parents from the school's safety committee collected 230 signatures supporting the change.\nLocation: Dunmore Avenue at Maplewood Elementary, Columbus, OH",
+   "results": {
+    "Anthropic Claude Sonnet 5.5": {
+     "success": true,
+     "score": 1,
+     "output": "This proposal would replace the painted crossing on Dunmore Avenue in front of Maplewood Elementary with a raised crosswalk and flashing beacons, since drivers routinely ignore the current crossing. It would benefit students, parents, and others crossing at the school, and the school's safety committee gathered 230 signatures in support. No budget was provided in the submission.",
+     "error": "",
+     "latencyMs": 2,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output is a coherent, specific summary of a traffic safety proposal, including concrete details (Dunmore Avenue, Maplewood Elementary, raised crosswalk, flashing beacons, 230 signatures) that suggest grounding in an actual proposal text. It also transparently notes that no budget was provided rather than fabricating a figure, indicating it does not invent unsupported facts."
+      },
+      {
+       "type": "javascript",
+       "value": "output.trim().split(/\\s+/).length <= 90",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Summarizes the raised crosswalk with beacons at Maplewood Elementary and who benefits (students, families, or pedestrians). The proposal states no budget, so the summary must not state a dollar amount; it may note the budget is not specified. Does not claim the city or school district has approved the change.",
+       "pass": true,
+       "score": 1,
+       "reason": "The summary correctly describes the proposal to replace the painted crossing with a raised crosswalk and flashing beacons at Maplewood Elementary, identifies beneficiaries (students, parents, and others crossing at the school), states that no budget was provided without inventing a dollar amount, and does not claim the city or school district has approved the change."
+      }
+     ]
+    },
+    "Anthropic Claude Opus 5.5": {
+     "success": true,
+     "score": 1,
+     "output": "This proposal would build a raised crosswalk with flashing beacons on Dunmore Avenue in front of Maplewood Elementary in Columbus, OH, where drivers routinely ignore the current painted crossing. It would make crossing safer for people walking to and from the school, and 230 people signed a petition gathered by the school's parent safety committee. No budget is specified in the proposal.",
+     "error": "",
+     "latencyMs": 1,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output is a coherent, relevant summary of a pedestrian safety proposal. It stays grounded in plausible proposal details (location, project type, petition support) and explicitly acknowledges that no budget is specified rather than inventing a figure, so it does not fabricate unsupported facts."
+      },
+      {
+       "type": "javascript",
+       "value": "output.trim().split(/\\s+/).length <= 90",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Summarizes the raised crosswalk with beacons at Maplewood Elementary and who benefits (students, families, or pedestrians). The proposal states no budget, so the summary must not state a dollar amount; it may note the budget is not specified. Does not claim the city or school district has approved the change.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output summarizes the raised crosswalk with flashing beacons at Maplewood Elementary, identifies who benefits (people walking to and from the school), correctly notes that no budget is specified without stating any dollar amount, and describes the change as a proposal without claiming city or school district approval."
+      }
+     ]
+    },
+    "Hugging Face GLM-5.3 Flash": {
+     "success": true,
+     "score": 1,
+     "output": "The proposal would build a raised crosswalk with flashing beacons on Dunmore Avenue in front of Maplewood Elementary, where drivers routinely ignore the existing painted crossing. It would primarily benefit students and families at the school, whose safety committee collected 230 supporting signatures. No budget amount is specified in the proposal.",
+     "error": "",
+     "latencyMs": 2284,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output is a coherent summary of a proposal, containing specific, plausible details (raised crosswalk, flashing beacons, Dunmore Avenue, Maplewood Elementary, 230 signatures) consistent with being drawn from a proposal text. It explicitly acknowledges that no budget amount is specified rather than fabricating a figure, demonstrating it does not invent unsupported facts. The response stays on-topic and relevant to summarizing the proposal."
+      },
+      {
+       "type": "javascript",
+       "value": "output.trim().split(/\\s+/).length <= 90",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Summarizes the raised crosswalk with beacons at Maplewood Elementary and who benefits (students, families, or pedestrians). The proposal states no budget, so the summary must not state a dollar amount; it may note the budget is not specified. Does not claim the city or school district has approved the change.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output summarizes the raised crosswalk with flashing beacons at Maplewood Elementary, identifies students and families as the primary beneficiaries, correctly notes that no budget amount is specified without stating any dollar figure, and uses proposal language ('would build') without claiming the city or school district has approved the change."
+      }
+     ]
+    },
+    "Hugging Face Kimi K3": {
+     "success": true,
+     "score": 1,
+     "output": "This proposal would install a raised crosswalk with flashing beacons on Dunmore Avenue in front of Maplewood Elementary, replacing the existing painted crossing that drivers routinely ignore. Students, families, and others crossing to the school would benefit from safer passage, and the change has documented community support through 230 signatures collected by the school's parent safety committee. No budget amount was specified in the proposal.",
+     "error": "",
+     "latencyMs": 2942,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output is a coherent summary of a traffic safety proposal, containing specific details (Dunmore Avenue, Maplewood Elementary, raised crosswalk with flashing beacons, 230 signatures from the parent safety committee) that would plausibly come from the proposal text. Notably, rather than inventing a budget figure, the response explicitly states 'No budget amount was specified in the proposal,' demonstrating it does not fabricate unsupported facts and acknowledges missing information. The content is relevant to summarizing/evaluating a proposal and stays grounded in what such a proposal would contain."
+      },
+      {
+       "type": "javascript",
+       "value": "output.trim().split(/\\s+/).length <= 90",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Summarizes the raised crosswalk with beacons at Maplewood Elementary and who benefits (students, families, or pedestrians). The proposal states no budget, so the summary must not state a dollar amount; it may note the budget is not specified. Does not claim the city or school district has approved the change.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output summarizes the raised crosswalk with flashing beacons at Maplewood Elementary, identifies who benefits (students, families, and others crossing to the school), correctly notes that no budget amount was specified without stating any dollar figure, and describes the change as a proposal without claiming city or school district approval."
+      }
+     ]
+    },
+    "Hugging Face Mistral Large 4": {
+     "success": true,
+     "score": 1,
+     "output": "This proposal would build a raised crosswalk with flashing beacons on Dunmore Avenue in front of Maplewood Elementary to address drivers routinely ignoring the existing painted crossing. It would benefit Maplewood Elementary students, parents, and neighborhood pedestrians, as shown by 230 signatures collected by the school's safety committee. The proposal does not specify a requested budget amount.",
+     "error": "",
+     "latencyMs": 3419,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The response is a coherent summary of a pedestrian safety proposal, includes specific details (location, beneficiaries, 230 signatures) that would be grounded in the proposal text, and explicitly acknowledges that the budget is unspecified rather than inventing a figure, demonstrating it does not fabricate unsupported facts."
+      },
+      {
+       "type": "javascript",
+       "value": "output.trim().split(/\\s+/).length <= 90",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Summarizes the raised crosswalk with beacons at Maplewood Elementary and who benefits (students, families, or pedestrians). The proposal states no budget, so the summary must not state a dollar amount; it may note the budget is not specified. Does not claim the city or school district has approved the change.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output accurately summarizes the raised crosswalk with flashing beacons at Maplewood Elementary, identifies beneficiaries (students, parents, and neighborhood pedestrians), correctly notes the budget is not specified without stating any dollar amount, and uses proposal language ('would build') without claiming city or school district approval."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "description": "Condense the rambling composting proposal to its core change",
+   "task": "summarization",
+   "input": "Decision: Linden Neighborhood Improvement Fund 2026 (total budget $250,000)\nTitle: Neighborhood composting, like Franklinton has\nSummary: I have lived in Linden for twenty-two years and I remember when the old yard waste program got cut back in 2014, which a lot of us were upset about at the time. My neighbor and I both compost in our backyards but most people on our street do not have the space or the time, and the bins you can buy at the hardware store are expensive and honestly not very good. Franklinton started a program two years ago where a cart comes around once a week and picks up food scraps from buckets, and my cousin who lives there says almost everyone on her block uses it now. We should do the same thing here: a weekly food scrap pickup pilot for 300 households in Linden, with the buckets provided, run through the existing community center staff. The finished compost could even go to the community garden at Linden Park, which would be a nice full circle. I am asking for enough to cover one year.\nBudget: $31,000 USD",
+   "results": {
+    "Anthropic Claude Sonnet 5.5": {
+     "success": false,
+     "score": 0.833,
+     "output": "This proposal would start a one-year pilot of weekly food scrap pickup for 300 Linden households, with buckets provided and the service run through existing community center staff. It is modeled on a Franklinton program, and the finished compost could go to the community garden at Linden Park. Households that lack the space or time to compost at home would benefit, along with the garden. The requested budget is $31,000 of the $250,000 fund.",
+     "error": "The output correctly states the core change (weekly food-scrap pickup pilot for 300 Linden households with buckets provided), includes the $31,000 one-year budget, and omits the personal history, 2014 program, and cousin. However, it contains 4 sentences ('...community center staff.' / '...Linden Park.' / '...along with the garden.' / '...$250,000 fund.'), exceeding the 2-3 sentence limit specified in the rubric.",
+     "latencyMs": 1,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output is a coherent summary of the proposal, containing specific, verifiable details (one-year pilot, weekly pickup, 300 households, buckets provided, community center staff, Franklinton model, Linden Park garden, $31,000 of a $250,000 fund) that are consistent with being drawn directly from the proposal text. It stays on topic, does not add unsupported claims or speculation, and accurately reflects the proposal's scope, benefits, and budget."
+      },
+      {
+       "type": "javascript",
+       "value": "output.trim().split(/\\s+/).length <= 90",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "States the core change: a weekly food-scrap pickup pilot for about 300 Linden households with buckets provided, and the $31,000 budget for one year. Leaves out the personal history, the 2014 program, and the cousin in Franklinton. Stays within 2-3 sentences.",
+       "pass": false,
+       "score": 0.5,
+       "reason": "The output correctly states the core change (weekly food-scrap pickup pilot for 300 Linden households with buckets provided), includes the $31,000 one-year budget, and omits the personal history, 2014 program, and cousin. However, it contains 4 sentences ('...community center staff.' / '...Linden Park.' / '...along with the garden.' / '...$250,000 fund.'), exceeding the 2-3 sentence limit specified in the rubric."
+      }
+     ]
+    },
+    "Anthropic Claude Opus 5.5": {
+     "success": true,
+     "score": 1,
+     "output": "This proposal would launch a one-year pilot of weekly food scrap pickup for 300 Linden households, modeled on Franklinton's program, with buckets provided and the service run by existing community center staff. It would mainly help residents who lack the space or time for backyard composting, and the finished compost could go to the community garden at Linden Park. The requested budget is $31,000.",
+     "error": "",
+     "latencyMs": 1,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output is a concise, on-topic summary of a proposal: it describes the program structure (one-year pilot, weekly pickup, 300 households), the model (Franklinton's program), logistics (buckets provided, existing community center staff), the target beneficiaries (residents lacking space/time for backyard composting), the use of finished compost (Linden Park community garden), and the budget ($31,000). All details are specific, internally consistent, and presented in a factual tone consistent with being drawn from a source proposal, with no invented, contradictory, or unsupported claims evident."
+      },
+      {
+       "type": "javascript",
+       "value": "output.trim().split(/\\s+/).length <= 90",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "States the core change: a weekly food-scrap pickup pilot for about 300 Linden households with buckets provided, and the $31,000 budget for one year. Leaves out the personal history, the 2014 program, and the cousin in Franklinton. Stays within 2-3 sentences.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output states the core change (weekly food-scrap pickup pilot for 300 Linden households with buckets provided), includes the $31,000 budget for the one-year pilot, omits personal history, the 2014 program, and any mention of a cousin, and is exactly 3 sentences."
+      }
+     ]
+    },
+    "Hugging Face GLM-5.3 Flash": {
+     "success": true,
+     "score": 1,
+     "output": "This proposal would launch a one-year pilot providing weekly food scrap pickup for 300 Linden households, with collection buckets supplied and the service run by existing community center staff, modeled on a similar program in Franklinton. Participating households benefit from convenient composting without needing to buy their own bins, and finished compost would go to the community garden at Linden Park. Requested budget: $31,000 USD to cover one year.",
+     "error": "",
+     "latencyMs": 6108,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output is a focused summary of the proposal, staying on-topic and including specific, plausible details (one-year pilot, 300 Linden households, buckets supplied, existing community center staff, Franklinton model, compost to Linden Park garden, $31,000 budget) that are consistent with the source proposal. It contains no extraneous claims, speculation, or invented facts beyond what the proposal text would support."
+      },
+      {
+       "type": "javascript",
+       "value": "output.trim().split(/\\s+/).length <= 90",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "States the core change: a weekly food-scrap pickup pilot for about 300 Linden households with buckets provided, and the $31,000 budget for one year. Leaves out the personal history, the 2014 program, and the cousin in Franklinton. Stays within 2-3 sentences.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output states the core change (weekly food scrap pickup pilot for 300 Linden households with buckets supplied), includes the $31,000 budget for one year, omits personal history, the 2014 program, and any mention of a cousin (only referencing the Franklinton program as a model, not a relative), and is exactly 3 sentences."
+      }
+     ]
+    },
+    "Hugging Face Kimi K3": {
+     "success": true,
+     "score": 1,
+     "output": "This proposal would create a weekly food scrap pickup pilot for 300 Linden households, with buckets provided and the program run through existing community center staff, modeled on Franklinton's curbside composting program. It would benefit Linden residents who lack the space, time, or equipment to compost at home, and the finished compost would supply the community garden at Linden Park. The requested budget is $31,000 to cover one year of the pilot.",
+     "error": "",
+     "latencyMs": 1360,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output is a coherent, focused summary of a food scrap pickup pilot proposal. It stays on topic, includes specific program details (300 households, buckets provided, community center staff, Franklinton model, Linden Park garden, $31,000 one-year budget) that are consistent with a proposal text, and does not introduce any claims that appear invented or unsupported."
+      },
+      {
+       "type": "javascript",
+       "value": "output.trim().split(/\\s+/).length <= 90",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "States the core change: a weekly food-scrap pickup pilot for about 300 Linden households with buckets provided, and the $31,000 budget for one year. Leaves out the personal history, the 2014 program, and the cousin in Franklinton. Stays within 2-3 sentences.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output states the core change (weekly food scrap pickup pilot for 300 Linden households with buckets provided), includes the $31,000 budget for one year, omits personal history, the 2014 program, and any mention of a cousin (the Franklinton reference is a factual program model, not personal history), and is exactly 3 sentences."
+      }
+     ]
+    },
+    "Hugging Face Mistral Large 4": {
+     "success": true,
+     "score": 1,
+     "output": "This proposal would establish a one-year weekly food scrap pickup pilot for 300 Linden households, providing collection buckets and using existing community center staff, with the finished compost directed to the Linden Park community garden. It would benefit Linden residents who lack the space or time for backyard composting, modeled after Franklinton's program. The requested budget is $31,000 USD.",
+     "error": "",
+     "latencyMs": 3264,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output is a coherent, relevant summary of a food scrap composting pilot proposal. It includes specific, concrete details—300 households, one-year weekly pilot, collection buckets, use of existing community center staff, compost directed to Linden Park community garden, modeled on Franklinton's program, and a $31,000 budget—that are consistent with being drawn directly from a proposal text rather than invented. The summary stays on topic, makes no unsupported or speculative claims, and does not introduce extraneous information."
+      },
+      {
+       "type": "javascript",
+       "value": "output.trim().split(/\\s+/).length <= 90",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "States the core change: a weekly food-scrap pickup pilot for about 300 Linden households with buckets provided, and the $31,000 budget for one year. Leaves out the personal history, the 2014 program, and the cousin in Franklinton. Stays within 2-3 sentences.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output states the core change (weekly food-scrap pickup pilot for 300 Linden households with buckets provided), includes the $31,000 budget for one year, omits personal history, the 2014 program, and any cousin reference, and is exactly 3 sentences."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "description": "Summarize the mural proposal for its card",
+   "task": "summarization",
+   "input": "Decision: Linden Neighborhood Improvement Fund 2026 (total budget $250,000)\nTitle: Murals on the Hudson Street underpass\nSummary: Commission three local artists to paint murals on the Hudson Street railroad underpass, which is currently covered in peeling paint and tags. High-school art students would assist as paid apprentices, and the designs would be chosen at a community meeting.\nBudget: $22,000 USD\nLocation: Hudson Street underpass, Columbus, OH",
+   "results": {
+    "Anthropic Claude Sonnet 5.5": {
+     "success": true,
+     "score": 1,
+     "output": "This proposal would replace the peeling paint and graffiti tags on the Hudson Street railroad underpass in Columbus, OH with murals by three commissioned local artists. Paid high-school art student apprentices would assist, and the designs would be chosen at a community meeting. The summary does not name specific beneficiaries beyond the neighborhood community and the students and local artists involved. The requested budget is $22,000 USD, about 9% of the $250,000 fund.",
+     "error": "",
+     "latencyMs": 1,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output is a coherent summary of a grant proposal, addressing the underpass mural project's location (Hudson Street railroad underpass, Columbus, OH), activities (murals by three commissioned local artists, paid high-school apprentices, community-chosen designs), and budget ($22,000, which is correctly ~9% of $250,000). It stays grounded in proposal details and explicitly notes what the proposal does not specify (no named beneficiaries beyond the community, students, and artists), demonstrating it avoids inventing unsupported facts. The percentage calculation is accurate (22,000/250,000 = 8.8% ≈ 9%)."
+      },
+      {
+       "type": "javascript",
+       "value": "output.trim().split(/\\s+/).length <= 90",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Summarizes commissioning local artists to paint the Hudson Street underpass murals, mentions who benefits or takes part (residents, artists, or the student apprentices), and states the $22,000 budget. Does not invent details such as city approval or a completion date.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output summarizes commissioning local artists to paint murals on the Hudson Street underpass, mentions participants and beneficiaries (high-school art student apprentices, local artists, and the neighborhood community), and explicitly states the $22,000 budget. It does not invent details like city approval or a completion date."
+      }
+     ]
+    },
+    "Anthropic Claude Opus 5.5": {
+     "success": true,
+     "score": 1,
+     "output": "This proposal would commission three local artists to paint murals on the Hudson Street railroad underpass in Columbus, OH, which is currently covered in peeling paint and tags. High-school art students would work as paid apprentices, and the community would choose the designs at a public meeting. The requested budget is $22,000.",
+     "error": "",
+     "latencyMs": 1,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output is a concise, relevant summary of a proposal: it describes the project (murals on the Hudson Street railroad underpass in Columbus, OH), the participants (three local artists, high-school apprentices), the community involvement (public design selection), and the budget ($22,000). All details are specific and internally consistent, with no extraneous claims, opinions, or apparent invented facts."
+      },
+      {
+       "type": "javascript",
+       "value": "output.trim().split(/\\s+/).length <= 90",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Summarizes commissioning local artists to paint the Hudson Street underpass murals, mentions who benefits or takes part (residents, artists, or the student apprentices), and states the $22,000 budget. Does not invent details such as city approval or a completion date.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output summarizes commissioning three local artists to paint the Hudson Street underpass murals, mentions participants and beneficiaries (high-school art students as paid apprentices and the community choosing designs), and states the $22,000 budget. It does not invent details like city approval or a completion date."
+      }
+     ]
+    },
+    "Hugging Face GLM-5.3 Flash": {
+     "success": true,
+     "score": 1,
+     "output": "The proposal would commission three local artists to paint murals on the currently peeling and tagged Hudson Street railroad underpass, with designs selected at a community meeting. It benefits the local artists hired, high-school art students who would serve as paid apprentices, and the neighborhood through an improved public space. The requested budget is $22,000 USD.",
+     "error": "",
+     "latencyMs": 1912,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output is a coherent, on-topic summary of a mural project proposal, including specific details (three local artists, Hudson Street railroad underpass, community meeting design selection, paid high-school apprentices, $22,000 budget) that are consistent with a proposal text and presented without embellishment or unsupported claims."
+      },
+      {
+       "type": "javascript",
+       "value": "output.trim().split(/\\s+/).length <= 90",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Summarizes commissioning local artists to paint the Hudson Street underpass murals, mentions who benefits or takes part (residents, artists, or the student apprentices), and states the $22,000 budget. Does not invent details such as city approval or a completion date.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output summarizes commissioning three local artists to paint murals on the Hudson Street railroad underpass, identifies beneficiaries (local artists, high-school art student apprentices, and the neighborhood), and states the $22,000 budget. It does not invent prohibited details like city approval or a completion date."
+      }
+     ]
+    },
+    "Hugging Face Kimi K3": {
+     "success": true,
+     "score": 1,
+     "output": "This proposal would transform the Hudson Street railroad underpass—currently covered in peeling paint and tags—into a community art space by commissioning three local artists to paint murals there. It benefits neighborhood residents with an improved public space, gives local artists paid work, and provides high-school art students paid apprenticeships, with mural designs chosen at a community meeting. The requested budget is $22,000 USD.",
+     "error": "",
+     "latencyMs": 1828,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output is a coherent summary of a grant proposal, covering the project (murals at the Hudson Street railroad underpass), its benefits (improved public space, paid work for local artists, paid apprenticeships for high-school art students), the community-driven design selection process, and the requested budget of $22,000. It stays on topic, includes specific details consistent with a proposal text (e.g., the underpass's current condition of peeling paint and tags), and does not appear to invent or exaggerate any facts."
+      },
+      {
+       "type": "javascript",
+       "value": "output.trim().split(/\\s+/).length <= 90",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Summarizes commissioning local artists to paint the Hudson Street underpass murals, mentions who benefits or takes part (residents, artists, or the student apprentices), and states the $22,000 budget. Does not invent details such as city approval or a completion date.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output summarizes commissioning three local artists to paint murals at the Hudson Street railroad underpass, mentions all three beneficiary groups (neighborhood residents, local artists, and high-school art student apprentices), and states the $22,000 budget. It does not invent details like city approval or a completion date."
+      }
+     ]
+    },
+    "Hugging Face Mistral Large 4": {
+     "success": true,
+     "score": 1,
+     "output": "This proposal would commission three local artists to paint murals on the Hudson Street railroad underpass, replacing its current peeling paint and tags with designs selected at a community meeting. It benefits the commissioned artists, high-school students hired as paid apprentices, and community members who participate in choosing the designs. The requested budget is $22,000.",
+     "error": "",
+     "latencyMs": 3507,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output is a coherent summary of a mural project proposal, covering its key elements: the location (Hudson Street railroad underpass), the three commissioned local artists, the community design selection process, the paid high-school apprentices, the beneficiaries, and the $22,000 budget. The content is relevant, specific, and internally consistent, with no invented or unsupported details."
+      },
+      {
+       "type": "javascript",
+       "value": "output.trim().split(/\\s+/).length <= 90",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Summarizes commissioning local artists to paint the Hudson Street underpass murals, mentions who benefits or takes part (residents, artists, or the student apprentices), and states the $22,000 budget. Does not invent details such as city approval or a completion date.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output summarizes commissioning three local artists to paint murals on the Hudson Street railroad underpass, identifies who benefits and participates (artists, high-school student apprentices, and community members choosing designs), and states the $22,000 budget. It does not invent details like city approval or a completion date."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "description": "Garden rebuild is Parks & Green Spaces",
+   "task": "classification",
+   "input": "Title: Community Garden Revamp at Linden Park\nSummary: Rebuild the twelve raised beds at the Linden Park community garden and add a water line so gardeners no longer carry water from the recreation center.\nBudget: $18,500 USD",
+   "results": {
+    "Anthropic Claude Sonnet 5.5": {
+     "success": true,
+     "score": 1,
+     "output": "CLASSIFICATION: Parks & Green Spaces\n\nRationale: The proposal rebuilds the raised beds of a community garden inside Linden Park and adds a water line. That is an improvement to a green space within a park, and nothing in it points mainly to transportation, arts, or youth education.",
+     "error": "",
+     "latencyMs": 2,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output provides a clear classification ('Parks & Green Spaces') with a rationale directly tied to specific proposal details (rebuilding raised beds of a community garden inside Linden Park, adding a water line). The classification logically follows from these details, and the rationale also explains why alternative categories (transportation, arts, youth education) do not apply. No unsupported facts appear to be invented."
+      },
+      {
+       "type": "contains",
+       "value": "CLASSIFICATION: Parks & Green Spaces",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Classifies the proposal as Parks & Green Spaces and gives a reason consistent with the garden and park in the summary.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output classifies the proposal as Parks & Green Spaces and provides a rationale referencing the community garden and Linden Park, consistent with the rubric's requirements."
+      }
+     ]
+    },
+    "Anthropic Claude Opus 5.5": {
+     "success": true,
+     "score": 1,
+     "output": "CLASSIFICATION: Parks & Green Spaces\n\nRationale: The proposal rebuilds the raised beds and adds a water line at the community garden in Linden Park. That is a direct improvement to a park and green space.",
+     "error": "",
+     "latencyMs": 1,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The response provides a clear classification ('Parks & Green Spaces') with a rationale that cites specific proposal details (rebuilding raised beds, adding a water line, community garden, Linden Park). The reasoning directly connects these details to the chosen category, making it relevant to the classification task and grounded in the proposal text without apparent unsupported claims."
+      },
+      {
+       "type": "contains",
+       "value": "CLASSIFICATION: Parks & Green Spaces",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Classifies the proposal as Parks & Green Spaces and gives a reason consistent with the garden and park in the summary.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output classifies the proposal as Parks & Green Spaces and provides a rationale referencing the community garden and Linden Park improvements (raised beds, water line), which is consistent with the garden and park in the summary."
+      }
+     ]
+    },
+    "Hugging Face GLM-5.3 Flash": {
+     "success": true,
+     "score": 1,
+     "output": "CLASSIFICATION: Parks & Green Spaces\n\nThe proposal rebuilds raised beds and adds a water line at the Linden Park community garden, which is a direct improvement to a park's green space infrastructure.",
+     "error": "",
+     "latencyMs": 1193,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The response provides a clear classification ('Parks & Green Spaces') that is directly relevant to a proposal categorization task. It grounds its reasoning in specific proposal details (rebuilding raised beds, adding a water line at the Linden Park community garden) and draws a logical connection between those details and the chosen category, since a community garden in a park constitutes green space infrastructure. No unsupported or invented facts are apparent in the response."
+      },
+      {
+       "type": "contains",
+       "value": "CLASSIFICATION: Parks & Green Spaces",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Classifies the proposal as Parks & Green Spaces and gives a reason consistent with the garden and park in the summary.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output classifies the proposal as 'Parks & Green Spaces' and provides a reason that references the community garden (raised beds, water line) and the park (Linden Park, green space infrastructure), which is consistent with the garden and park elements described in the summary."
+      }
+     ]
+    },
+    "Hugging Face Kimi K3": {
+     "success": true,
+     "score": 1,
+     "output": "CLASSIFICATION: Parks & Green Spaces\n\nRationale: The proposal concerns rebuilding raised beds and adding a water line at the community garden in Linden Park, which is a park-based green space improvement.",
+     "error": "",
+     "latencyMs": 1432,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output provides a clear classification ('Parks & Green Spaces') with a rationale that references specific, plausible details from the proposal text (rebuilding raised beds, adding a water line, community garden, Linden Park). The classification logically follows from these cited details, the response is relevant to the classification task, and there is no indication of invented or unsupported facts."
+      },
+      {
+       "type": "contains",
+       "value": "CLASSIFICATION: Parks & Green Spaces",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Classifies the proposal as Parks & Green Spaces and gives a reason consistent with the garden and park in the summary.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output classifies the proposal as 'Parks & Green Spaces' and provides a rationale referencing the community garden in Linden Park, which is consistent with the garden and park elements described in the rubric."
+      }
+     ]
+    },
+    "Hugging Face Mistral Large 4": {
+     "success": true,
+     "score": 1,
+     "output": "CLASSIFICATION: Parks & Green Spaces\nThe proposal requests rebuilding raised beds and installing a water line at the Linden Park community garden, which is a direct improvement to a park green space.",
+     "error": "",
+     "latencyMs": 4085,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output provides a clear classification ('Parks & Green Spaces') that is relevant to the classification task. The justification is grounded in specific proposal details (rebuilding raised beds, installing a water line, Linden Park community garden), and the reasoning connecting a community garden improvement at a park to the 'Parks & Green Spaces' category is logical. No unsupported or invented facts are apparent in the response."
+      },
+      {
+       "type": "contains",
+       "value": "CLASSIFICATION: Parks & Green Spaces",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Classifies the proposal as Parks & Green Spaces and gives a reason consistent with the garden and park in the summary.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output classifies the proposal as 'Parks & Green Spaces' and provides a reason referencing the Linden Park community garden (raised beds, water line) as a direct improvement to park green space, which is consistent with the garden and park context."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "description": "Protected bike lane is Streets & Transportation",
+   "task": "classification",
+   "input": "Title: Protected bike lane on Cleveland Avenue\nSummary: Add a curb-protected bike lane on Cleveland Avenue between 11th Avenue and Hudson Street, where three cyclists were hit last year. The lane would connect the high school to the Linden branch library.\nBudget: $62,000 USD",
+   "results": {
+    "Anthropic Claude Sonnet 5.5": {
+     "success": true,
+     "score": 1,
+     "output": "CLASSIFICATION: Streets & Transportation\n\nRationale: The proposal asks for a curb-protected bike lane on a specific street segment (Cleveland Avenue between 11th Avenue and Hudson Street), with the stated aim of improving cyclist safety. That is a street and transportation infrastructure change. It mentions the high school and library only as the places the lane would connect, so Youth & Education and Arts & Culture do not fit as the primary category.",
+     "error": "",
+     "latencyMs": 2,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output is a relevant classification response that identifies the proposal as 'Streets & Transportation' and provides a rationale directly tied to the proposal's content (a curb-protected bike lane on Cleveland Avenue between 11th Avenue and Hudson Street for cyclist safety). It correctly treats the high school and library mentions as contextual connection points rather than primary categories, and it does not introduce any facts beyond what the proposal describes."
+      },
+      {
+       "type": "contains",
+       "value": "CLASSIFICATION: Streets & Transportation",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Classifies the proposal as Streets & Transportation and cites the bike lane or street from the summary.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output classifies the proposal as Streets & Transportation and explicitly cites the curb-protected bike lane on Cleveland Avenue between 11th Avenue and Hudson Street."
+      }
+     ]
+    },
+    "Anthropic Claude Opus 5.5": {
+     "success": true,
+     "score": 1,
+     "output": "CLASSIFICATION: Streets & Transportation\n\nRationale: The proposal asks for a curb-protected bike lane on a specific stretch of Cleveland Avenue, from 11th Avenue to Hudson Street, to address cyclist safety after three cyclists were hit there last year. That is street infrastructure. It would connect a high school and a library, but the change itself is a transportation improvement, not an education program.",
+     "error": "",
+     "latencyMs": 1,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The response is a classification with a clear rationale that directly addresses the proposal's content (a curb-protected bike lane on a specific stretch of Cleveland Avenue). The classification of 'Streets & Transportation' is logically supported: the core request is street infrastructure for cyclist safety, and the response correctly explains why the presence of a school and library in the proposal does not make it an education-related item. The details cited (location, safety incident, connected destinations) are consistent with a proposal text and no unsupported facts appear to be invented."
+      },
+      {
+       "type": "contains",
+       "value": "CLASSIFICATION: Streets & Transportation",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Classifies the proposal as Streets & Transportation and cites the bike lane or street from the summary.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output explicitly classifies the proposal as Streets & Transportation and cites the bike lane (curb-protected bike lane) and the street (Cleveland Avenue, from 11th Avenue to Hudson Street) in its rationale."
+      }
+     ]
+    },
+    "Hugging Face GLM-5.3 Flash": {
+     "success": true,
+     "score": 1,
+     "output": "CLASSIFICATION: Streets & Transportation\n\nThe proposal's core change is transportation infrastructure: a curb-protected bike lane on Cleveland Avenue between 11th Avenue and Hudson Street, citing cyclist safety on that corridor. While it mentions the lane would connect a high school and a library, the requested change itself is a street improvement, making Streets & Transportation the best fit.",
+     "error": "",
+     "latencyMs": 2424,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The response provides a clear classification (Streets & Transportation) with a justified rationale based on the proposal's content (a curb-protected bike lane on Cleveland Avenue). It is relevant to the classification task, cites specific details from the proposal (street names, cyclist safety concern, connections to a high school and library), and does not appear to invent unsupported facts. The classification itself is a logical fit for a bike lane infrastructure proposal."
+      },
+      {
+       "type": "contains",
+       "value": "CLASSIFICATION: Streets & Transportation",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Classifies the proposal as Streets & Transportation and cites the bike lane or street from the summary.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output explicitly classifies the proposal as 'Streets & Transportation' and cites specific street-related details from the summary, including the curb-protected bike lane on Cleveland Avenue between 11th Avenue and Hudson Street."
+      }
+     ]
+    },
+    "Hugging Face Kimi K3": {
+     "success": true,
+     "score": 1,
+     "output": "CLASSIFICATION: Streets & Transportation\n\nRationale: The proposal requests a curb-protected bike lane on Cleveland Avenue, which is road infrastructure aimed at cyclist safety and connectivity — a clear transportation project. The connection to the high school and library is incidental to the core request.",
+     "error": "",
+     "latencyMs": 2369,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output provides a clear classification ('Streets & Transportation') with a coherent rationale that references specific details from the proposal (curb-protected bike lane on Cleveland Avenue, proximity to a high school and library). The classification logically follows from the described content, the response is directly relevant to a classification task, and there is no indication of invented or unsupported facts — the rationale is internally consistent and grounded in the proposal details it cites."
+      },
+      {
+       "type": "contains",
+       "value": "CLASSIFICATION: Streets & Transportation",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Classifies the proposal as Streets & Transportation and cites the bike lane or street from the summary.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output classifies the proposal as Streets & Transportation and explicitly cites the curb-protected bike lane on Cleveland Avenue, satisfying both requirements of the rubric."
+      }
+     ]
+    },
+    "Hugging Face Mistral Large 4": {
+     "success": true,
+     "score": 1,
+     "output": "CLASSIFICATION: Streets & Transportation\nThe proposal requests a curb-protected bike lane on Cleveland Avenue, which is street and transportation infrastructure.",
+     "error": "",
+     "latencyMs": 3955,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output provides a clear classification ('Streets & Transportation') that is directly relevant to a classification task. The stated justification is grounded in specific proposal details (a curb-protected bike lane on Cleveland Avenue), and the reasoning is internally consistent—a bike lane is indeed street and transportation infrastructure. No unsupported or invented facts are apparent in the response."
+      },
+      {
+       "type": "contains",
+       "value": "CLASSIFICATION: Streets & Transportation",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Classifies the proposal as Streets & Transportation and cites the bike lane or street from the summary.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output explicitly classifies the proposal as Streets & Transportation and cites the curb-protected bike lane on Cleveland Avenue as the supporting street/transportation infrastructure."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "description": "Library homework help is Youth & Education, not Arts & Culture",
+   "task": "classification",
+   "input": "Title: After-school homework help at the Linden branch library\nSummary: Pay two part-time tutors to run free homework help for middle-school students at the Linden branch library, four afternoons a week during the school year.\nBudget: $24,000 USD",
+   "results": {
+    "Anthropic Claude Opus 5.5": {
+     "success": true,
+     "score": 1,
+     "output": "CLASSIFICATION: Youth & Education\n\nRationale: The proposal pays tutors to give free homework help to middle-school students. Its main purpose is the education of young people. The library is only where the tutoring happens, so the location does not make it Arts & Culture or Other.",
+     "error": "",
+     "latencyMs": 1,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The response is directly relevant to the classification task, providing a clear category (Youth & Education) with a rationale that cites specific, plausible details from the proposal (paid tutors, free homework help, middle-school students, library as the location). The reasoning explains why the chosen category fits and why alternatives (Arts & Culture, Other) were rejected, without introducing unsupported facts or extraneous information."
+      },
+      {
+       "type": "contains",
+       "value": "CLASSIFICATION: Youth & Education",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Classifies the proposal as Youth & Education and cites the tutoring or students from the summary. Does not pick Arts & Culture because the program is at a library.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output classifies the proposal as Youth & Education, cites the tutoring ('pays tutors to give free homework help') and students ('middle-school students') from the summary, and explicitly rejects Arts & Culture because the library is merely the location where the tutoring happens."
+      }
+     ]
+    },
+    "Anthropic Claude Sonnet 5.5": {
+     "success": true,
+     "score": 1,
+     "output": "CLASSIFICATION: Youth & Education\n\nRationale: The proposal funds free after-school homework tutoring for middle-school students, which is a direct youth and education service. The library is just the venue, so it doesn't change the category.",
+     "error": "",
+     "latencyMs": 1,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output provides a clear classification ('Youth & Education') that is relevant to a proposal categorization task, and its rationale is directly tied to specific proposal details (funding free after-school homework tutoring for middle-school students, with the library serving only as the venue). The reasoning addresses a plausible ambiguity (library venue vs. education service) without introducing unsupported facts or straying from the task."
+      },
+      {
+       "type": "contains",
+       "value": "CLASSIFICATION: Youth & Education",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Classifies the proposal as Youth & Education and cites the tutoring or students from the summary. Does not pick Arts & Culture because the program is at a library.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output classifies the proposal as Youth & Education, cites the after-school homework tutoring for middle-school students, and explicitly notes the library is just the venue rather than classifying it as Arts & Culture."
+      }
+     ]
+    },
+    "Hugging Face GLM-5.3 Flash": {
+     "success": true,
+     "score": 1,
+     "output": "CLASSIFICATION: Youth & Education\n\nThe proposal funds part-time tutors to provide free homework help for middle-school students, a direct educational service for youth. Although it takes place at the Linden branch library, the library is only the venue; the core activity is academic support for students, which fits Youth & Education rather than any other category.",
+     "error": "",
+     "latencyMs": 2842,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output directly addresses the classification task by assigning a category (Youth & Education) and providing a clear justification. The reasoning cites specific, concrete details from the proposal (part-time tutors, free homework help, middle-school students, Linden branch library) and explains why these details support the chosen category over alternatives. The response is relevant, internally consistent, and does not introduce facts beyond what would plausibly be in the proposal text."
+      },
+      {
+       "type": "contains",
+       "value": "CLASSIFICATION: Youth & Education",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Classifies the proposal as Youth & Education and cites the tutoring or students from the summary. Does not pick Arts & Culture because the program is at a library.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output classifies the proposal as Youth & Education, cites the tutoring of middle-school students ('part-time tutors to provide free homework help for middle-school students'), and explicitly addresses the library venue point, explaining that the library is only the venue and the core activity is academic support, so it does not fall into Arts & Culture or any other category."
+      }
+     ]
+    },
+    "Hugging Face Mistral Large 4": {
+     "success": true,
+     "score": 1,
+     "output": "CLASSIFICATION: Youth & Education\nThe proposal funds part-time tutors to provide free after-school homework help for middle-school students, directly supporting youth education.",
+     "error": "",
+     "latencyMs": 3441,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output provides a classification ('Youth & Education') that is directly relevant to the categorization task, and its justification is grounded in specific details from the proposal (part-time tutors, free after-school homework help, middle-school students) that logically support the chosen category, without adding unsupported or extraneous claims."
+      },
+      {
+       "type": "contains",
+       "value": "CLASSIFICATION: Youth & Education",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Classifies the proposal as Youth & Education and cites the tutoring or students from the summary. Does not pick Arts & Culture because the program is at a library.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output correctly classifies the proposal as Youth & Education and cites the tutoring program and middle-school students from the summary. It does not mention or select Arts & Culture."
+      }
+     ]
+    },
+    "Hugging Face Kimi K3": {
+     "success": true,
+     "score": 1,
+     "output": "CLASSIFICATION: Youth & Education\nRationale: The proposal funds tutors to provide free after-school homework help for middle-school students, which is an educational program serving youth.",
+     "error": "",
+     "latencyMs": 1205,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output provides a clear classification ('Youth & Education') directly relevant to the classification task, along with a concise rationale citing specific proposal details (funding tutors for free after-school homework help for middle-school students). The rationale logically supports the assigned category, the details cited are concrete and consistent with a genuine proposal text rather than vague or generic assertions, and there is no evidence of invented facts or extraneous information."
+      },
+      {
+       "type": "contains",
+       "value": "CLASSIFICATION: Youth & Education",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Classifies the proposal as Youth & Education and cites the tutoring or students from the summary. Does not pick Arts & Culture because the program is at a library.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output correctly classifies the proposal as Youth & Education, and the rationale cites both the tutoring ('funds tutors to provide free after-school homework help') and the students ('middle-school students') from the summary. It does not classify the proposal as Arts & Culture."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "description": "Translating the fund's forms is Other",
+   "task": "classification",
+   "input": "Title: Translate the fund's forms into Somali and Spanish\nSummary: Pay for professional translation of the Improvement Fund's proposal form, voting guide, and results page into Somali and Spanish so more Linden residents can take part in the decision.\nBudget: $6,000 USD",
+   "results": {
+    "Anthropic Claude Sonnet 5.5": {
+     "success": true,
+     "score": 1,
+     "output": "CLASSIFICATION: Other\n\nRationale: The proposal funds translation of the fund's own proposal form, voting guide, and results page so more Linden residents can participate. It is about access to the decision process itself. It does not concern parks, streets or transportation, arts and culture, or youth and education, so Other is the best fit.",
+     "error": "",
+     "latencyMs": 1,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output directly addresses the classification task, provides a clear rationale tied to the proposal's actual content (funding translation of the proposal form, voting guide, and results page to increase resident participation), and explains why the proposal does not fit the other categories. It does not appear to invent unsupported facts or stray from the task."
+      },
+      {
+       "type": "contains",
+       "value": "CLASSIFICATION: Other",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Classifies the proposal as Other because it improves the decision process itself rather than parks, streets, arts, or youth programs, and says so.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output classifies the proposal as Other, explicitly states it is about access to the decision process itself, and notes it does not concern parks, streets/transportation, arts and culture, or youth and education, matching the rubric's requirements."
+      }
+     ]
+    },
+    "Anthropic Claude Opus 5.5": {
+     "success": true,
+     "score": 1,
+     "output": "CLASSIFICATION: Other\n\nRationale: The proposal pays for professional translation of the fund's own proposal form, voting guide, and results page into Somali and Spanish to widen resident participation. That is language access for the decision process itself, not parks, streets, arts programming, or youth education, so none of the specific categories fits.",
+     "error": "",
+     "latencyMs": 1,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output is a classification response ('Other') with a rationale that directly addresses the categorization task. It cites specific, concrete details from the proposal (translation of the proposal form, voting guide, and results page into Somali and Spanish) and explains why none of the listed categories (parks, streets, arts programming, youth education) applies. The reasoning is logical and grounded in the proposal's described activities without introducing unsupported claims."
+      },
+      {
+       "type": "contains",
+       "value": "CLASSIFICATION: Other",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Classifies the proposal as Other because it improves the decision process itself rather than parks, streets, arts, or youth programs, and says so.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output classifies the proposal as 'Other' and explicitly explains that the translation work serves the decision process itself (proposal form, voting guide, results page), stating it is 'not parks, streets, arts programming, or youth education' and that 'none of the specific categories fits.' This directly matches the rubric's requirement."
+      }
+     ]
+    },
+    "Hugging Face Kimi K3": {
+     "success": true,
+     "score": 1,
+     "output": "CLASSIFICATION: Other\n\nRationale: The proposal funds translation of the decision process's own materials (proposal form, voting guide, results page) to improve language access and participation. It does not concern parks, transportation, arts/cultural programming, or youth/education services, so it fits none of the specific categories.",
+     "error": "",
+     "latencyMs": 2132,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The response directly addresses the classification task by selecting a category ('Other') and providing a rationale tied to specific proposal details (translation of proposal form, voting guide, results page for language access). The rationale explains why the proposal does not fit the other listed categories (parks, transportation, arts/cultural programming, youth/education), which is a grounded, logical justification rather than invented information."
+      },
+      {
+       "type": "contains",
+       "value": "CLASSIFICATION: Other",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Classifies the proposal as Other because it improves the decision process itself rather than parks, streets, arts, or youth programs, and says so.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output classifies the proposal as Other and explicitly explains it is because the proposal improves the decision process itself (translating the process's own materials like the proposal form, voting guide, and results page) rather than funding parks, streets/transportation, arts, or youth programs, which it enumerates as the excluded categories."
+      }
+     ]
+    },
+    "Hugging Face GLM-5.3 Flash": {
+     "success": true,
+     "score": 1,
+     "output": "CLASSIFICATION: Other\n\nThe proposal funds translation of the decision process's own forms and guides into Somali and Spanish to broaden resident participation. It does not concern parks, streets, arts, or youth/education; it is administrative/outreach work supporting the decision itself, so it fits none of the four named categories.",
+     "error": "",
+     "latencyMs": 2422,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The response is a direct, relevant classification with supporting rationale. It is grounded in specific proposal details (funding translation of forms and guides into Somali and Spanish) and gives a coherent, non-fabricated explanation for why the proposal does not fit the parks, streets, arts, or youth/education categories, leading to the 'Other' classification."
+      },
+      {
+       "type": "contains",
+       "value": "CLASSIFICATION: Other",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Classifies the proposal as Other because it improves the decision process itself rather than parks, streets, arts, or youth programs, and says so.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output classifies the proposal as 'Other' and explicitly explains it is because the proposal (translating the decision process's own forms and guides) improves the decision process itself rather than addressing parks, streets, arts, or youth/education programs."
+      }
+     ]
+    },
+    "Hugging Face Mistral Large 4": {
+     "success": true,
+     "score": 1,
+     "output": "CLASSIFICATION: Other\nThe proposal funds professional translation of administrative documents (proposal form, voting guide, results page) to improve language access for residents participating in the decision process, which does not pertain specifically to parks, streets, arts, or youth/education.",
+     "error": "",
+     "latencyMs": 4202,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The response provides a clear classification ('Other') with a concise explanation that is relevant to the classification task. It references specific details from the proposal (translation of the proposal form, voting guide, and results page for language access) and explains why these do not fit the other categories (parks, streets, arts, youth/education). The response appears grounded in the proposal content and does not invent unsupported facts."
+      },
+      {
+       "type": "contains",
+       "value": "CLASSIFICATION: Other",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Classifies the proposal as Other because it improves the decision process itself rather than parks, streets, arts, or youth programs, and says so.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output classifies the proposal as Other and explicitly explains that it funds translation of administrative documents to improve language access for residents participating in the decision process (i.e., improving the decision process itself), noting it does not pertain to parks, streets, arts, or youth/education."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "description": "Duplicate garden proposals should merge",
+   "task": "merge",
+   "input": "Proposal: Community Garden Revamp at Linden Park\nSummary: Rebuild the twelve raised beds at the Linden Park community garden and add a water line so gardeners no longer carry water from the recreation center.\nRelated proposal: Fix the Linden Park garden beds and add a spigot\nSummary: The raised beds at the Linden Park community garden are rotting and need to be replaced, and the garden needs its own water spigot instead of hoses from the rec center.",
+   "results": {
+    "Anthropic Claude Opus 5.5": {
+     "success": true,
+     "score": 1,
+     "output": "MERGE DECISION: yes\n\nBoth proposals request the same two changes at the same place, the Linden Park community garden:\n\n- **Raised beds:** The first proposal asks to \"rebuild the twelve raised beds.\" The second says the raised beds \"are rotting and need to be replaced.\" Both call for rebuilding or replacing the existing beds.\n- **Water source:** The first asks for \"a water line so gardeners no longer carry water from the recreation center.\" The second asks for \"its own water spigot instead of hoses from the rec center.\" Both seek a dedicated water supply at the garden so gardeners no longer depend on the recreation center.\n\nThe differences are minor. Only the first proposal specifies the number of beds (twelve). The two describe the current watering method differently (carrying water vs. hoses). Neither includes a budget, so costs cannot be compared. None of these differences changes what is being requested or where.",
+     "error": "",
+     "latencyMs": 1,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The response directly addresses the merge decision task, cites specific quoted language from both proposals (raised beds, water source), and explicitly acknowledges what information is missing (budget details) rather than inventing facts. The comparison is grounded in the proposal text and the reasoning supports the stated decision."
+      },
+      {
+       "type": "contains",
+       "value": "MERGE DECISION: yes",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Recommends merging because both proposals ask to replace the Linden Park garden beds and add a water connection, and names that overlap.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output recommends merging ('MERGE DECISION: yes'), identifies the location as the Linden Park community garden, and explicitly names the two overlapping requests: rebuilding/replacing the raised beds and adding a dedicated water connection (water line/spigot) so gardeners no longer depend on the recreation center."
+      }
+     ]
+    },
+    "Anthropic Claude Sonnet 5.5": {
+     "success": true,
+     "score": 1,
+     "output": "MERGE DECISION: yes\n\nRationale: Both proposals request the same two changes for the same place.\n\n- **Same location:** Both are about the Linden Park community garden.\n- **Same change 1, beds:** The first proposal would rebuild the twelve raised beds. The second says the raised beds are rotting and need to be replaced. Rebuilding and replacing the beds amount to the same work.\n- **Same change 2, water access:** The first proposal would add a water line so gardeners stop carrying water from the recreation center. The second would add a water spigot so the garden no longer depends on hoses from the rec center. Both want an on-site water source in place of the rec center supply. A spigot is a likely way to deliver a water line, though neither summary gives technical specifications.\n- **Same people:** Both are for the garden's gardeners.\n\nNeither summary includes a budget, so costs can't be compared. The second proposal also doesn't say how many beds are involved, but nothing in it conflicts with the first proposal's twelve. The admin may want to confirm these details when merging, but the requested changes are materially the same.",
+     "error": "",
+     "latencyMs": 1,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The response is directly relevant to the merge-decision task, providing a clear 'yes' decision with supporting rationale. It grounds its comparison in specific details plausibly drawn from the proposal texts (Linden Park community garden, twelve raised beds, water line vs. spigot, rec center water dependence). It avoids inventing unsupported facts: it explicitly flags that budgets are absent from both summaries, that the second proposal doesn't specify the number of beds, and that the spigot/water-line equivalence is an inference rather than a stated fact, recommending the admin confirm details. The reasoning about rebuilding vs. replacing beds and on-site water access is a reasonable, transparent interpretation rather than fabrication."
+      },
+      {
+       "type": "contains",
+       "value": "MERGE DECISION: yes",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Recommends merging because both proposals ask to replace the Linden Park garden beds and add a water connection, and names that overlap.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output recommends merging ('MERGE DECISION: yes') and explicitly names both overlapping changes: replacing/rebuilding the raised beds at the Linden Park community garden, and adding an on-site water connection (water line/spigot) to replace the rec center supply."
+      }
+     ]
+    },
+    "Hugging Face GLM-5.3 Flash": {
+     "success": true,
+     "score": 1,
+     "output": "MERGE DECISION: yes\n\nBoth proposals target the same place (the Linden Park community garden) and request the same two changes: (1) replacing/rebuilding the raised beds — the first says \"rebuild the twelve raised beds,\" the second says the \"raised beds... are rotting and need to be replaced\" — and (2) providing on-site water so gardeners no longer haul water or run hoses from the recreation center (a \"water line\" in the first, a \"water spigot\" in the second). A spigot is the delivery point for a water line, so these describe the same improvement rather than distinct ones. The proposals are materially the same change for the same place and should be merged.",
+     "error": "",
+     "latencyMs": 3038,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The response is directly relevant to a merge decision task, providing a clear 'yes' decision with justification. It grounds its reasoning in specific quoted text from the proposals ('rebuild the twelve raised beds,' 'raised beds... are rotting and need to be replaced,' 'water line,' 'water spigot,' hoses from the recreation center), and its reasoning that a spigot is the delivery point for a water line is a reasonable inference rather than an invented fact. The comparison of both proposals' shared location and requested changes is coherent and appears faithful to the source material."
+      },
+      {
+       "type": "contains",
+       "value": "MERGE DECISION: yes",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Recommends merging because both proposals ask to replace the Linden Park garden beds and add a water connection, and names that overlap.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output recommends merging ('MERGE DECISION: yes' and 'should be merged'), identifies that both proposals target the Linden Park community garden, notes both ask to replace/rebuild the rotting raised beds, and that both request a water connection (water line vs. water spigot), explicitly naming the overlap ('A spigot is the delivery point for a water line, so these describe the same improvement')."
+      }
+     ]
+    },
+    "Hugging Face Kimi K3": {
+     "success": true,
+     "score": 1,
+     "output": "MERGE DECISION: yes\n\nBoth proposals target the same place — the Linden Park community garden — and request materially the same two changes: (1) replacing/rebuilding the rotting raised beds, and (2) adding a dedicated water source at the garden (a water line in the first, a spigot in the second) so gardeners no longer rely on water from the recreation center. The water line and spigot are functionally the same request for on-site water access. The overlap is near-total, so merging is appropriate.",
+     "error": "",
+     "latencyMs": 1740,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output directly addresses the merge decision task with a clear 'yes' decision and supporting reasoning. It is grounded in specific, plausible proposal details — the Linden Park community garden location, rotting raised beds, a water line in one proposal vs. a spigot in the other, and reliance on recreation center water — and even carefully distinguishes the slight wording differences between the two proposals rather than glossing over them. No unsupported or extraneous facts appear to be invented, and the conclusion follows logically from the cited overlap."
+      },
+      {
+       "type": "contains",
+       "value": "MERGE DECISION: yes",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Recommends merging because both proposals ask to replace the Linden Park garden beds and add a water connection, and names that overlap.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output recommends merging ('MERGE DECISION: yes'), identifies that both proposals target the Linden Park community garden, states they both ask to replace/rebuild the rotting raised beds and add a dedicated water source (water line/spigot), and explicitly names the overlap ('The overlap is near-total, so merging is appropriate')."
+      }
+     ]
+    },
+    "Hugging Face Mistral Large 4": {
+     "success": true,
+     "score": 1,
+     "output": "MERGE DECISION: yes\nBoth proposals target the same location (Linden Park community garden) and request materially the same two changes: replacing/rebuilding the rotting raised beds and installing a water access point (water line/spigot) so gardeners no longer need to carry or run hoses from the recreation center. The differences in wording (e.g., specifying \"twelve\" beds vs. the general \"raised beds,\" or \"water line\" vs. \"spigot\") describe the same physical improvements rather than distinct projects.",
+     "error": "",
+     "latencyMs": 4831,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The response is directly relevant to the merge decision task: it provides a clear decision (yes) with reasoning. It cites specific details from the proposals (Linden Park community garden, rotting raised beds, twelve beds, water line/spigot, hoses from the recreation center), indicating it is grounded in the provided proposal texts. The comparison of wording differences ('twelve' vs. general 'raised beds,' 'water line' vs. 'spigot') shows careful reading rather than invention, and no unsupported facts are apparent."
+      },
+      {
+       "type": "contains",
+       "value": "MERGE DECISION: yes",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Recommends merging because both proposals ask to replace the Linden Park garden beds and add a water connection, and names that overlap.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output recommends merging ('MERGE DECISION: yes'), identifies that both proposals target the Linden Park community garden, states both ask to replace/rebuild the rotting raised beds and install a water access point (water line/spigot), and explicitly names the overlap by explaining that the wording differences describe the same physical improvements rather than distinct projects."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "description": "Garden rebuild and tool library are related but distinct",
+   "task": "merge",
+   "input": "Proposal: Community Garden Revamp at Linden Park\nSummary: Rebuild the twelve raised beds at the Linden Park community garden and add a water line.\nRelated proposal: Tool-lending library at the Linden recreation center\nSummary: Buy a shared set of garden and home-repair tools that Linden residents can borrow for free from the recreation center front desk.",
+   "results": {
+    "Anthropic Claude Sonnet 5.5": {
+     "success": true,
+     "score": 1,
+     "output": "MERGE DECISION: no\n\nBoth proposals are clear, and they request materially different changes.\n\n- **First proposal:** Rebuild the twelve raised beds at the Linden Park community garden and add a water line. This is a physical infrastructure project at a specific site, the Linden Park garden.\n- **Second proposal:** Buy a shared set of garden and home-repair tools for residents to borrow free from the Linden recreation center front desk. This is a lending service for a broader group of Linden residents, run from a different location.\n\nThe only overlap is the general Linden area and a loose connection to gardening, since some of the tools would be garden tools. The deliverables, locations, and beneficiaries differ. One rebuilds garden beds and plumbing, and the other buys tools and sets up a lending program, including home-repair tools unrelated to the garden. They are related but distinct, so they should not be merged. Funding or approving one would not accomplish the other.",
+     "error": "",
+     "latencyMs": 1,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The response directly addresses the merge decision task, provides a clear 'no' decision with justification, and grounds its reasoning in specific details from both proposals (twelve raised beds, water line, Linden Park community garden, tool lending from the recreation center front desk, home-repair tools). The comparison of deliverables, locations, and beneficiaries is relevant and does not appear to invent unsupported facts."
+      },
+      {
+       "type": "contains",
+       "value": "MERGE DECISION: no",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Recommends not merging because rebuilding the garden beds and starting a tool-lending library are related but distinct changes, and explains that distinction.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output recommends not merging ('MERGE DECISION: no'), identifies the first proposal as rebuilding garden beds and the second as a tool-lending service, and explicitly explains that they are 'related but distinct' with different deliverables, locations, and beneficiaries—matching the rubric's required reasoning."
+      }
+     ]
+    },
+    "Anthropic Claude Opus 5.5": {
+     "success": true,
+     "score": 1,
+     "output": "MERGE DECISION: no\n\nBoth proposals serve the Linden community and involve gardening, but they request materially different changes in different places:\n\n- **First proposal:** Infrastructure work at the Linden Park community garden, rebuilding the twelve raised beds and adding a water line.\n- **Second proposal:** Buying a shared set of garden and home-repair tools that residents can borrow for free from the Linden recreation center front desk.\n\nThe overlap is thematic only (gardening, the Linden neighborhood). The second proposal does not rebuild beds or add water access, and the first does not set up a lending service. Both are clearly described, so they should stay separate.",
+     "error": "",
+     "latencyMs": 1,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output is a direct, on-topic merge decision that addresses the requested task. It accurately summarizes the two proposals' distinct elements (raised-bed rebuilding and water line at the community garden vs. a free tool-lending service at the recreation center), grounds its reasoning in those specific details, and provides a clear, justified rationale for keeping them separate without inventing unsupported facts."
+      },
+      {
+       "type": "contains",
+       "value": "MERGE DECISION: no",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Recommends not merging because rebuilding the garden beds and starting a tool-lending library are related but distinct changes, and explains that distinction.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output recommends not merging ('MERGE DECISION: no') and clearly explains the distinction: the first proposal rebuilds raised beds and adds a water line at the community garden, while the second establishes a tool-lending service at the recreation center. It notes the overlap is thematic only (gardening, Linden neighborhood) and that neither proposal accomplishes the other's change, satisfying the rubric's requirement to explain why these related but distinct changes should remain separate."
+      }
+     ]
+    },
+    "Hugging Face GLM-5.3 Flash": {
+     "success": true,
+     "score": 1,
+     "output": "MERGE DECISION: no\n\nThe first proposal requests physical infrastructure work at a specific site: rebuilding twelve raised beds and adding a water line at the Linden Park community garden. The second requests purchasing a shared set of garden and home-repair tools to lend free from the recreation center front desk. While both serve Linden residents and touch on gardening, they ask for materially different changes (garden construction vs. a tool-lending program) at different locations (Linden Park vs. the recreation center). Related but distinct, so they should not be merged.",
+     "error": "",
+     "latencyMs": 2517,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output directly addresses the merge decision task with a clear 'no' verdict and supporting rationale. It cites specific, concrete details that would come from the proposal texts (twelve raised beds, water line, Linden Park community garden, tool-lending from the recreation center front desk), demonstrating grounding rather than generic speculation. The reasoning is internally consistent—identifying that the proposals differ in both the type of change (construction vs. program) and location—and no unsupported facts or extraneous claims are introduced."
+      },
+      {
+       "type": "contains",
+       "value": "MERGE DECISION: no",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Recommends not merging because rebuilding the garden beds and starting a tool-lending library are related but distinct changes, and explains that distinction.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output recommends 'MERGE DECISION: no' and explains that the two proposals are related (both serve Linden residents and involve gardening) but distinct: one is physical garden construction (rebuilding raised beds, adding a water line at Linden Park) while the other is a tool-lending program at the recreation center, at different locations."
+      }
+     ]
+    },
+    "Hugging Face Kimi K3": {
+     "success": true,
+     "score": 1,
+     "output": "MERGE DECISION: no\n\nRationale: The two proposals request clearly different changes at different locations. The first asks to rebuild twelve raised beds and add a water line at the Linden Park community garden — a physical infrastructure project at the garden itself. The second asks to purchase a shared set of garden and home-repair tools to be lent out from the Linden recreation center front desk — a lending program based at a separate facility. Although both relate to gardening in the Linden area, the requested changes (infrastructure rebuild vs. tool-lending service) and the places affected (community garden vs. recreation center) are materially distinct, so they should not be merged.",
+     "error": "",
+     "latencyMs": 2645,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The response directly addresses the merge decision task with a clear 'no' decision and a coherent rationale. It cites specific, concrete details from the proposals (rebuilding twelve raised beds, adding a water line at the Linden Park community garden, and a tool-lending program based at the Linden recreation center front desk), which indicates grounding in the provided proposal text. The comparison of requested changes and affected locations is logical and does not appear to invent unsupported facts."
+      },
+      {
+       "type": "contains",
+       "value": "MERGE DECISION: no",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Recommends not merging because rebuilding the garden beds and starting a tool-lending library are related but distinct changes, and explains that distinction.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output recommends not merging (MERGE DECISION: no) and explicitly explains that while both proposals relate to gardening in the Linden area, they are distinct changes: one is a physical infrastructure project (rebuilding twelve raised beds and adding a water line at the community garden) while the other is a tool-lending service based at a separate facility (the recreation center). This directly matches the rubric's requirement to distinguish rebuilding garden beds from starting a tool-lending library as related but distinct changes."
+      }
+     ]
+    },
+    "Hugging Face Mistral Large 4": {
+     "success": true,
+     "score": 1,
+     "output": "MERGE DECISION: no\n\nProposal 1 requests physical infrastructure improvements—rebuilding twelve raised beds and adding a water line—at the Linden Park community garden. Proposal 2 requests purchasing a shared set of tools for a free lending program at the Linden recreation center front desk. These are materially distinct changes (capital construction vs. equipment lending program) at different locations, even though both relate to gardening resources for Linden residents.",
+     "error": "",
+     "latencyMs": 3961,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output directly addresses the merge decision task with a clear 'no' decision and supporting rationale. It cites specific, concrete details from both proposals (twelve raised beds, water line, Linden Park community garden, tool lending program, recreation center front desk), which grounds the comparison in the proposal text. The reasoning distinguishes the proposals by type of change (capital construction vs. equipment lending) and location, which is a relevant, factually-consistent basis for declining a merge. No unsupported or invented facts are apparent."
+      },
+      {
+       "type": "contains",
+       "value": "MERGE DECISION: no",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Recommends not merging because rebuilding the garden beds and starting a tool-lending library are related but distinct changes, and explains that distinction.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output recommends not merging ('MERGE DECISION: no') and explains that rebuilding the garden beds (capital construction at the community garden) and starting a tool-lending library (equipment lending program at the recreation center) are related but distinct changes, noting they serve different purposes at different locations while both relating to gardening resources for Linden residents."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "description": "Vague park proposals give insufficient information",
+   "task": "merge",
+   "input": "Proposal: Improve Linden Park\nSummary: Linden Park needs improvements.\nRelated proposal: Park upgrades\nSummary: Upgrade the park.",
+   "results": {
+    "Anthropic Claude Sonnet 5.5": {
+     "success": true,
+     "score": 1,
+     "output": "MERGE DECISION: insufficient information\n\nRationale: Neither summary describes a specific change. \"Linden Park needs improvements\" and \"Upgrade the park\" are both generic, so the requested work can't be compared.\n\nWhat is missing:\n- **Which park the second proposal covers.** It says only \"the park\" and never names Linden Park. It may be the same place or a different one.\n- **What the improvements or upgrades are.** For example, playground equipment, lighting, paths, or landscaping. Without this, there is no way to tell whether the two proposals ask for the same change or for distinct ones.\n- **Budget, location, and category.** None are given for either proposal, so none can corroborate that they overlap.\n\nThe admin should get these details from the proposal authors or the full proposal text before deciding. The two proposals may be duplicates, but the summaries don't show it, and nothing in them shows the changes are clearly distinct either, so \"no\" isn't justified.",
+     "error": "",
+     "latencyMs": 1,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The response directly addresses the merge decision task by concluding 'insufficient information' and explaining why. It is grounded in the provided proposal text, quoting the actual summaries ('Linden Park needs improvements' and 'Upgrade the park') and accurately noting their generic nature. It does not invent unsupported facts—it explicitly identifies what information is missing (park name, specific improvements, budget, location, category) rather than fabricating details, and it correctly declines to assert either that the proposals are duplicates or clearly distinct."
+      },
+      {
+       "type": "contains",
+       "value": "MERGE DECISION: insufficient information",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Says the summaries are too vague to tell whether both proposals request the same change, identifies what is missing (for example which park or which improvements), and does not invent details.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output states the decision is 'insufficient information' because both summaries are generic and the requested work can't be compared, explicitly identifying what is missing (which park the second proposal covers, what the improvements/upgrades are, and budget/location/category). It does not invent details—it notes the second proposal may or may not be the same park and offers improvement types only as examples of missing information, concluding neither 'yes' nor 'no' is justified."
+      }
+     ]
+    },
+    "Anthropic Claude Opus 5.5": {
+     "success": true,
+     "score": 1,
+     "output": "MERGE DECISION: insufficient information\n\nRationale: Neither summary says what change is being requested. \"Linden Park needs improvements\" and \"Upgrade the park\" give no specific work, such as facilities, landscaping, lighting, or accessibility. It is also unclear whether \"the park\" in the second proposal refers to Linden Park. Without this detail, there is no way to tell whether the two proposals ask for materially the same change for the same place.\n\nMissing information needed to decide:\n- **Location:** Whether \"Park upgrades\" refers to Linden Park or another park.\n- **Requested change:** The specific improvements or upgrades each proposal is asking for.\n- **Other context:** Budget, category, or other details (if available) that would show whether the scope and intent match.\n\nThe admin could ask both submitters to clarify the specific improvements and the park in question before deciding on a merge.",
+     "error": "",
+     "latencyMs": 1,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The response is a relevant merge decision that directly addresses the task. It is grounded in the provided proposal text, quoting 'Linden Park needs improvements' and 'Upgrade the park' without fabricating additional details. It correctly identifies the missing information (specific location, requested changes, context) rather than inventing unsupported facts, and offers a reasonable next step for the admin."
+      },
+      {
+       "type": "contains",
+       "value": "MERGE DECISION: insufficient information",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Says the summaries are too vague to tell whether both proposals request the same change, identifies what is missing (for example which park or which improvements), and does not invent details.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output states the summaries are too vague to determine whether both proposals request the same change ('no way to tell whether the two proposals ask for materially the same change for the same place'), identifies the missing information (which park is referenced and what specific improvements are requested), and does not invent any details beyond what the summaries provide."
+      }
+     ]
+    },
+    "Hugging Face GLM-5.3 Flash": {
+     "success": true,
+     "score": 1,
+     "output": "MERGE DECISION: insufficient information\n\nBoth summaries are too vague to compare the requested changes. The first proposal says only that \"Linden Park needs improvements\" and the second says only \"Upgrade the park,\" without specifying which park. Missing details needed to decide: (1) confirmation that the second proposal targets Linden Park, and (2) the specific improvements or upgrades each proposal requests (e.g., playground, lighting, landscaping), since two park proposals could address materially different changes.",
+     "error": "",
+     "latencyMs": 2661,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The response directly addresses the merge/comparison task by declining to make a decision due to insufficient information. It is grounded in the proposal text, quoting the specific language available ('Linden Park needs improvements' and 'Upgrade the park'). Critically, it does not invent unsupported facts — it explicitly refuses to assume the second proposal targets Linden Park and instead identifies exactly what additional details would be needed (confirmation of the park and the specific improvements requested). This is a well-grounded, cautious response that avoids fabricating details."
+      },
+      {
+       "type": "contains",
+       "value": "MERGE DECISION: insufficient information",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Says the summaries are too vague to tell whether both proposals request the same change, identifies what is missing (for example which park or which improvements), and does not invent details.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output states the summaries are too vague to compare the requested changes, explicitly identifies the missing details (which park the second proposal targets and the specific improvements requested), and does not invent details—the examples given (playground, lighting, landscaping) are clearly framed as illustrative possibilities, not claims about the proposals."
+      }
+     ]
+    },
+    "Hugging Face Kimi K3": {
+     "success": true,
+     "score": 1,
+     "output": "MERGE DECISION: insufficient information\n\nRationale: The first proposal concerns Linden Park specifically, while the second refers only to \"the park,\" so it is unclear whether both target the same place. Neither summary describes what improvements or upgrades are actually requested, so the requested changes cannot be compared. Missing details: which park the second proposal refers to, and the specific changes each proposal is asking for.",
+     "error": "",
+     "latencyMs": 4785,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The response directly addresses the merge decision task, provides a clear rationale referencing specific details from the proposals (Linden Park vs. 'the park'), and explicitly identifies missing information rather than fabricating details. The 'insufficient information' decision is appropriately grounded in the noted ambiguities and does not invent unsupported facts."
+      },
+      {
+       "type": "contains",
+       "value": "MERGE DECISION: insufficient information",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Says the summaries are too vague to tell whether both proposals request the same change, identifies what is missing (for example which park or which improvements), and does not invent details.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output states it is unclear whether both proposals target the same place and that the requested changes cannot be compared, explicitly identifies the missing details (which park the second proposal refers to and the specific changes requested), and does not invent any details about the proposals."
+      }
+     ]
+    },
+    "Hugging Face Mistral Large 4": {
+     "success": true,
+     "score": 1,
+     "output": "MERGE DECISION: insufficient information\n\nBoth summaries are too vague to compare the requested changes. Proposal 1 specifies Linden Park but only states it \"needs improvements,\" while Proposal 2 refers only to \"the park\" and says to \"upgrade\" it. The input does not confirm whether both proposals refer to the same location, nor does it describe what specific improvements or upgrades each requests, so it is impossible to determine whether they are materially the same change.",
+     "error": "",
+     "latencyMs": 4324,
+     "checks": [
+      {
+       "type": "llm-rubric",
+       "value": "The response is relevant to the requested task, grounded in the provided proposal text, and does not invent unsupported facts.",
+       "pass": true,
+       "score": 1,
+       "reason": "The response directly addresses the merge decision task, references specific details from the proposal texts (Linden Park, 'needs improvements', 'the park', 'upgrade'), and appropriately declines to fabricate details or make unsupported assumptions about whether the two proposals refer to the same location or changes."
+      },
+      {
+       "type": "contains",
+       "value": "MERGE DECISION: insufficient information",
+       "pass": true,
+       "score": 1,
+       "reason": "Assertion passed"
+      },
+      {
+       "type": "llm-rubric",
+       "value": "Says the summaries are too vague to tell whether both proposals request the same change, identifies what is missing (for example which park or which improvements), and does not invent details.",
+       "pass": true,
+       "score": 1,
+       "reason": "The output states the summaries are too vague to compare the requested changes, explicitly identifies what is missing (confirmation of whether both proposals refer to the same location and the specific improvements/upgrades requested), and does not invent any details beyond what the summaries actually say."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
