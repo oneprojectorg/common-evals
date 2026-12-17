@@ -19,7 +19,7 @@
   <thead>
     <tr>
       <th scope="col">Model</th>
-      {% for task in run.tasks %}<th scope="col" class="num">{{ task }}</th>{% endfor %}
+      {% for task in run.tasks %}<th scope="col" class="num">{{ task|capitalize }}</th>{% endfor %}
       <th scope="col" class="num">All</th>
       <th scope="col" class="num">Latency</th>
       <th scope="col" class="num">Cost</th>
