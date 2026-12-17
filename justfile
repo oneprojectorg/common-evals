@@ -12,16 +12,37 @@ set dotenv-filename := ".env.local"
 #   just grader=anthropic:messages:claude-opus-5-5 eval-matrix
 grader := "huggingface:chat:zai-org/GLM-5.3"
 
+# Output token limit for every OpenAI-compatible call: the Together AI, Hugging
+# Face, and llama-server models and the GLM grader. Promptfoo's default is 1024,
+# which reasoning models (Mistral Large 4, Kimi K3, GLM-5.3) spend on thinking
+# and then return no answer or a truncated grade. 4096 fits llama-server's 8K
+# context. A value exported in the shell wins.
+export OPENAI_MAX_TOKENS := env("OPENAI_MAX_TOKENS", "4096")
+
 # Which test suite the eval recipes run. The default is the hand-written
 # starter cases. To run the cases built from the catalog datasets instead
 # (run `just build-cases` first):
 #   just config=promptfooconfig.generated.yaml eval-matrix
 config := "promptfooconfig.yaml"
 
-# Install the Homebrew toolchain (Brewfile) and the scripts' npm dependencies.
+# The models `publish` runs, as one --filter-providers pattern: Claude Opus 5.5,
+# Claude Sonnet 5.5, and, on Hugging Face's router, Kimi K3, GLM-5.3 Flash, and
+# Mistral Large 4 (router-only). The set needs ANTHROPIC_API_KEY and HF_TOKEN,
+# which the grader uses too. Apertus v1.5 70B is out until a router provider
+# serves it again (none did on 2026-12-17).
+# Override it per run, for example
+#   just publish_models="claude-opus-5-5|DeepSeek-V4" publish
+publish_models := "claude-opus-5-5|claude-sonnet-5-5|huggingface:.*Kimi-K3$|huggingface:.*GLM-5.3-Flash|huggingface:.*Mistral-Large-4"
+
+# Limits eval-matrix to these providers (a --filter-providers pattern) instead
+# of every provider whose key is set. `publish` sets it to publish_models.
+matrix_models := ""
+
+# Install the Homebrew toolchain (Brewfile), the npm and the site's pipenv dependencies.
 install:
     brew bundle install --file=Brewfile
     npm install
+    cd site && pipenv sync
 
 # Run Anthropic Claude Sonnet 5.5, the default. Set ANTHROPIC_API_KEY and HF_TOKEN (grader).
 eval:
@@ -54,7 +75,11 @@ eval-deepseek:
 
 # Run Together AI Kimi K3 only. Set TOGETHER_API_KEY and HF_TOKEN (grader).
 eval-kimi:
-    npx --yes promptfoo@latest eval -c {{config}} --filter-providers "Kimi-K3" --grader "{{grader}}"
+    npx --yes promptfoo@latest eval -c {{config}} --filter-providers "togetherai:.*Kimi-K3" --grader "{{grader}}"
+
+# Run Together AI Inkling 2 Small (Thinking Machines) only. Set TOGETHER_API_KEY and HF_TOKEN (grader).
+eval-inkling-2-small:
+    npx --yes promptfoo@latest eval -c {{config}} --filter-providers "togetherai:.*Inkling-2-Small" --grader "{{grader}}"
 
 # Run and grade GLM-5.3 on Hugging Face's router. Set HF_TOKEN; no other key needed.
 # GLM judges its own answers here, so compare its rubric scores with care.
@@ -82,6 +107,19 @@ eval-hf-qwen36:
 eval-hf-apertus:
     npx --yes promptfoo@latest eval -c {{config}} --filter-providers "huggingface:.*Apertus" --grader "{{grader}}"
 
+# Run Inkling 2 Small (Thinking Machines) on Hugging Face's router only. Set
+# HF_TOKEN; no other key needed, because GLM-5.3 grades on the router too.
+eval-hf-inkling:
+    npx --yes promptfoo@latest eval -c {{config}} --filter-providers "huggingface:.*Inkling-2-Small" --grader "huggingface:chat:zai-org/GLM-5.3"
+
+# Run Kimi K3 on Hugging Face's router only. Set HF_TOKEN; the grader uses it too.
+eval-hf-kimi:
+    npx --yes promptfoo@latest eval -c {{config}} --filter-providers "huggingface:.*Kimi-K3$" --grader "{{grader}}"
+
+# Run Mistral Large 4 on Hugging Face's router only. Set HF_TOKEN; the grader uses it too.
+eval-hf-mistral:
+    npx --yes promptfoo@latest eval -c {{config}} --filter-providers "huggingface:.*Mistral-Large-4" --grader "{{grader}}"
+
 # Run the comparison providers whose API keys are set and write results/matrix.json. The grader's key is required; ANTHROPIC_API_KEY, OPENAI_API_KEY, GOOGLE_API_KEY, TOGETHER_API_KEY, and HF_TOKEN each add their models.
 eval-matrix:
     #!/usr/bin/env bash
@@ -98,17 +136,21 @@ eval-matrix:
         echo "$grader_key_name is not set; the grader {{grader}} needs it" >&2
         exit 1
     fi
-    providers=()
-    [ -n "${ANTHROPIC_API_KEY:-}" ] && providers+=("anthropic:") || echo "ANTHROPIC_API_KEY not set; skipping the Claude models"
-    [ -n "${OPENAI_API_KEY:-}" ] && providers+=("gpt-6-luna") || echo "OPENAI_API_KEY not set; skipping GPT-6 Luna"
-    [ -n "${GOOGLE_API_KEY:-}" ] && providers+=("google:") || echo "GOOGLE_API_KEY not set; skipping Gemini 3.6 Flash"
-    [ -n "${TOGETHER_API_KEY:-}" ] && providers+=("togetherai:") || echo "TOGETHER_API_KEY not set; skipping the Together AI models"
-    [ -n "${HF_TOKEN:-}${HF_API_TOKEN:-}" ] && providers+=("huggingface:") || echo "HF_TOKEN not set; skipping the Hugging Face models"
-    if [ ${#providers[@]} -eq 0 ]; then
-        echo "no provider API keys are set; nothing to run" >&2
-        exit 1
+    if [ -n "{{matrix_models}}" ]; then
+        filter="{{matrix_models}}"
+    else
+        providers=()
+        [ -n "${ANTHROPIC_API_KEY:-}" ] && providers+=("anthropic:") || echo "ANTHROPIC_API_KEY not set; skipping the Claude models"
+        [ -n "${OPENAI_API_KEY:-}" ] && providers+=("gpt-6-luna") || echo "OPENAI_API_KEY not set; skipping GPT-6 Luna"
+        [ -n "${GOOGLE_API_KEY:-}" ] && providers+=("google:") || echo "GOOGLE_API_KEY not set; skipping Gemini 3.6 Flash"
+        [ -n "${TOGETHER_API_KEY:-}" ] && providers+=("togetherai:") || echo "TOGETHER_API_KEY not set; skipping the Together AI models"
+        [ -n "${HF_TOKEN:-}${HF_API_TOKEN:-}" ] && providers+=("huggingface:") || echo "HF_TOKEN not set; skipping the Hugging Face models"
+        if [ ${#providers[@]} -eq 0 ]; then
+            echo "no provider API keys are set; nothing to run" >&2
+            exit 1
+        fi
+        filter=$(IFS='|'; echo "${providers[*]}")
     fi
-    filter=$(IFS='|'; echo "${providers[*]}")
     echo "running the providers matching: $filter"
     mkdir -p results
     npx --yes promptfoo@latest eval -c {{config}} --filter-providers "$filter" --grader "{{grader}}" --output results/matrix.json
@@ -125,10 +167,67 @@ scores:
     node scripts/export-scores.ts --input results/matrix.json
 
 # Print the dollar cost of the last matrix run, per model and in total.
-# Pass the grader's prices when it is not GLM-5.3 on Together AI, for example
-# `just costs --grader-in 0.15 --grader-out 0.5` after a Flash-graded run.
+# Pass the grader's prices when it is not GLM-5.3 on Hugging Face's router, for
+# example `just costs --grader-in 0.12 --grader-out 0.38` after a Flash-graded run.
 costs *args:
     node scripts/report-costs.ts --input results/matrix.json {{args}}
+
+# Label the run with --name, and pass the grader's prices like `just costs` when
+# it is not GLM-5.3 on Hugging Face's router, for example `just save-run --name generated`.
+# Save results/matrix.json as a dated run under runs/ for the results site.
+save-run *args:
+    node scripts/save-run.ts --input results/matrix.json --config {{config}} --grader "{{grader}}" {{args}}
+
+# A push to main rebuilds the results site (.github/workflows/pages.yml). Runs
+# publish_models; a missing key stops the run instead of publishing a partial
+# set. Takes the save-run options, for example
+# `just config=promptfooconfig.generated.yaml publish --name generated`.
+# Run the published model set, save the run under runs/, then commit and push only that run.
+publish *args:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    models="{{publish_models}}"
+    # The key each alternative needs. A huggingface: prefix wins, so a router
+    # model named like a Together AI one (Kimi K3) asks for HF_TOKEN only.
+    missing=()
+    need() { [ -z "${!1:-}" ] && [[ ! " ${missing[*]} " =~ " $1 " ]] && missing+=("$1"); return 0; }
+    IFS='|' read -ra alternatives <<< "$models"
+    for alt in "${alternatives[@]}"; do
+        case "$alt" in
+            huggingface:*) [ -n "${HF_API_TOKEN:-}" ] || need HF_TOKEN ;;
+            *claude*|anthropic:*) need ANTHROPIC_API_KEY ;;
+            togetherai:*|*DeepSeek*|*Kimi*) need TOGETHER_API_KEY ;;
+            *gpt*|openai:*) need OPENAI_API_KEY ;;
+            *gemini*|google:*) need GOOGLE_API_KEY ;;
+        esac
+    done
+    if [ ${#missing[@]} -gt 0 ]; then
+        echo "not set: ${missing[*]}; publish_models needs them" >&2
+        exit 1
+    fi
+    # Promptfoo exits non-zero when any case fails; a failing case is a result
+    # to publish, not an error.
+    PROMPTFOO_FAILED_TEST_EXIT_CODE=0 just config={{config}} grader="{{grader}}" matrix_models="$models" eval-matrix
+    run_dir=$(node scripts/save-run.ts --input results/matrix.json --config {{config}} --grader "{{grader}}" {{args}})
+    git add "$run_dir"
+    git commit -m "chore(results): add eval run $(basename "$run_dir")" -- "$run_dir"
+    git push -u origin HEAD
+    branch=$(git rev-parse --abbrev-ref HEAD)
+    if [ "$branch" != "main" ]; then
+        echo "pushed $run_dir to $branch; the site rebuilds when it reaches main"
+    fi
+
+# Run every suite (like eval-all) on publish_models and publish it as one run.
+publish-all: build-cases
+    just config=promptfooconfig.all.yaml grader="{{grader}}" publish_models="{{publish_models}}" publish --name all
+
+# Build the results site from runs/ into site/output/.
+site:
+    cd site && pipenv run pelican content
+
+# Serve the results site on http://localhost:8000 and rebuild it on change.
+site-serve:
+    cd site && pipenv run pelican --listen --autoreload
 
 # Serve Apertus 1.5 8B (text-only GGUF) on port 8080 for eval-local. First run downloads ~8.5 GB.
 serve-apertus:
@@ -188,11 +287,15 @@ eval-generated *models="hf-glm-5.3": build-cases
             glm) filters+=("togetherai:zai-org/GLM-5.3$"); model_grader="{{grader}}" ;;
             glm-flash) filters+=("togetherai:.*GLM-5.3-Flash"); model_grader="{{grader}}" ;;
             deepseek) filters+=("DeepSeek-V4"); model_grader="{{grader}}" ;;
-            kimi) filters+=("Kimi-K3"); model_grader="{{grader}}" ;;
+            kimi) filters+=("togetherai:.*Kimi-K3"); model_grader="{{grader}}" ;;
+            inkling|inkling-2-small) filters+=("togetherai:.*Inkling-2-Small"); model_grader="{{grader}}" ;;
+            hf-inkling) filters+=("huggingface:.*Inkling-2-Small"); model_grader="huggingface:chat:zai-org/GLM-5.3" ;;
             hf-qwen) filters+=("huggingface:.*Qwen3.8-2.4T"); model_grader="{{grader}}" ;;
             hf-qwen-27b) filters+=("huggingface:.*Qwen3.8-27B"); model_grader="{{grader}}" ;;
             hf-qwen36) filters+=("huggingface:.*Qwen3.6-35B"); model_grader="{{grader}}" ;;
             hf-apertus) filters+=("huggingface:.*Apertus"); model_grader="{{grader}}" ;;
+            hf-kimi) filters+=("huggingface:.*Kimi-K3$"); model_grader="{{grader}}" ;;
+            hf-mistral) filters+=("huggingface:.*Mistral-Large-4"); model_grader="{{grader}}" ;;
             local|local-model) filters+=("local-model"); model_grader="openai:chat:local-model"; extra=(-j 1 --no-cache) ;;
             *) filters+=("$model"); model_grader="{{grader}}" ;;
         esac

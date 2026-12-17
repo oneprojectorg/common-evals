@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% from "_macros.html" import matrix, run_meta %}
+{% block title %}Run {{ run.id }} · {{ SITENAME }}{% endblock %}
+{% block content %}
+<section>
+  <h1>Run {{ run.createdAt[:16]|replace("T", " ") }}{% if run.name %} <span class="tag">{{ run.name }}</span>{% endif %}</h1>
+  {{ run_meta(run) }}
+  <p><a href="scores.csv">Scores CSV</a> · <a href="run.json">Run JSON</a></p>
+  {{ matrix(run) }}
+</section>
+
+<section>
+  <h2>Cases</h2>
+  <div class="table-wrap">
+  <table class="cases">
+    <thead>
+      <tr>
+        <th scope="col">Case</th>
+        {% for name in run.model_names %}<th scope="col" class="num vertical"><span>{{ name }}</span></th>{% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for case in run.cases %}
+      <tr>
+        <th scope="row"><a href="#case-{{ loop.index }}">{{ case.description }}</a> <span class="tag">{{ case.task }}</span></th>
+        {% for name in run.model_names %}
+          {% set r = case.results.get(name) %}
+          {% if r %}
+          <td class="num mark {{ 'pass' if r.success else 'fail' }}" title="{{ name }}: score {{ r.score }}">{{ "✓" if r.success else "✗" }}</td>
+          {% else %}<td class="num muted">—</td>{% endif %}
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+
+  {% for case in run.cases %}
+  <details class="case" id="case-{{ loop.index }}">
+    <summary>{{ case.description }} <span class="tag">{{ case.task }}</span></summary>
+    <h3>Input</h3>
+    <pre>{{ case.input }}</pre>
+    {% for name in run.model_names %}
+      {% set r = case.results.get(name) %}
+      {% if r %}
+      <div class="answer {{ 'pass' if r.success else 'fail' }}">
+        <h4>{{ name }} <span class="verdict">{{ "pass" if r.success else "fail" }} · {{ "%.2f"|format(r.score) }}</span></h4>
+        {% if r.error %}<p class="error">{{ r.error }}</p>{% endif %}
+        <pre>{{ r.output }}</pre>
+        <ul class="checks">
+          {% for c in r.checks %}
+          <li class="{{ 'pass' if c.pass else 'fail' }}"><strong>{{ c.type }}</strong> {{ c.value }}{% if c.reason and c.type == "llm-rubric" %}<br><span class="reason">{{ c.reason }}</span>{% endif %}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+    {% endfor %}
+  </details>
+  {% endfor %}
+</section>
+<script>
+  // Open the case a #case-N link points at; <details> stays closed otherwise.
+  const openTarget = () => {
+    const target = location.hash && document.querySelector(location.hash);
+    if (target && target.tagName === "DETAILS") target.open = true;
+  };
+  addEventListener("hashchange", openTarget);
+  openTarget();
+</script>
+{% endblock %}

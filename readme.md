@@ -3,8 +3,9 @@
 A configuration-first collection of evaluations for LLM tasks related to
 [Common](https://github.com/oneprojectorg/common/), One Project's platform for
 participatory decision-making. Evaluations are configured in Promptfoo YAML.
-The only code is three small TypeScript scripts: two fetch real datasets and
-turn them into test cases, and one exports scores for the rubric spreadsheet.
+Most of the code is small TypeScript scripts: they fetch real datasets and
+turn them into test cases, export scores for the rubric spreadsheet, and save
+runs for the results site, which Pelican builds.
 
 On Common, an organization runs a decision process: members submit proposals,
 reviewers shortlist them, members vote, and the winners are funded or adopted.
@@ -131,6 +132,7 @@ just eval-glm          # GLM-5.3
 just eval-glm-flash    # GLM-5.3 Flash
 just eval-deepseek     # DeepSeek V4 Pro
 just eval-kimi         # Kimi K3
+just eval-inkling-2-small  # Inkling 2 Small (Thinking Machines)
 ```
 
 There is no Together AI Qwen row: Together's current Qwens are either
@@ -155,12 +157,18 @@ just eval-hf-qwen      # Qwen3.8 2.4T on Hugging Face
 just eval-hf-qwen-27b  # Qwen3.8 27B
 just eval-hf-qwen36    # Qwen3.6 35B A3B
 just eval-hf-apertus   # Apertus v1.5 70B
+just eval-hf-inkling   # Inkling 2 Small, graded by GLM-5.3 on the router
+just eval-hf-kimi      # Kimi K3
+just eval-hf-mistral   # Mistral Large 4
 ```
 
 
 Apertus v1.5 70B, the Swiss AI Initiative's open model, runs only through the
 router — Together AI does not host the Apertus family. It is the hosted
-sibling of the 8B model the local recipes serve with llama-server.
+sibling of the 8B model the local recipes serve with llama-server. On
+2026-12-17 no router provider served it, so `eval-hf-apertus` fails with
+`400 model_not_supported` until one returns. Mistral
+Large 4 is router-only too, served through Mistral's own route.
 
 `eval-hf-glm` pins its grader to the Hugging Face-served GLM-5.3, which is now
 also the default grader, so it runs on `HF_TOKEN` alone. It self-grades: its
@@ -212,7 +220,8 @@ just config=promptfooconfig.generated.yaml eval-matrix
 which aggregates `results/matrix.json` into one CSV row per model per task
 (cases, passes, pass rate, mean score) plus an `all` row per model, shaped for
 pasting into the Category Scores tab of the rubric spreadsheet. Raw results
-under `results/` are git-ignored; commit the exported CSV instead.
+under `results/` are git-ignored; `just publish` commits a slim copy under
+`runs/` instead (see [Publish results](#publish-results)).
 
 One caveat on the scores: with the default grader GLM-5.3 judges the matrix,
 so the GLM rows are judged by themselves or a sibling model; prefer the
@@ -267,6 +276,63 @@ Promptfoo's [OpenAI-compatible provider docs](https://www.promptfoo.dev/docs/pro
 and [Google provider docs](https://www.promptfoo.dev/docs/providers/google/)
 for details.
 
+## Publish results
+
+The results site at <https://oneprojectorg.github.io/common-evals/> shows
+every published run: a model x task matrix of pass rates, mean scores,
+latency, and cost, and each case with every model's output and the grader's
+reasons. [Pelican](https://getpelican.com/) builds it from the runs committed
+under [`runs/`](runs/). Its settings, theme, and the plugin that reads the
+runs are in [`site/`](site/), and pipenv manages its Python dependencies
+([`site/Pipfile`](site/Pipfile)).
+
+`publish` runs a fixed set of models, saves the run, and then commits and
+pushes the run directory. It commits only that directory, so other work in
+the tree stays out of the commit. The set is the `publish_models` variable at
+the top of the [`justfile`](justfile):
+
+| Model | Provider |
+| --- | --- |
+| Claude Opus 5.5 | Anthropic |
+| Claude Sonnet 5.5 | Anthropic |
+| Kimi K3 | Hugging Face's router |
+| GLM-5.3 Flash | Hugging Face's router |
+| Mistral Large 4 | Hugging Face's router |
+
+Apertus v1.5 70B is out of the set: no router provider served it on
+2026-12-17. The set needs `ANTHROPIC_API_KEY` and `HF_TOKEN`. When a key is missing,
+`publish` stops before it runs any model, so a run never publishes only part
+of the set. A failing case does not stop `publish`; it is part of the run.
+The default grader is GLM-5.3, so the GLM-5.3 Flash row is judged by its
+larger sibling: prefer the exact-match checks when you compare that row.
+`publish` accepts the same `config` and `grader` variables as the matrix:
+
+```sh
+just publish                                                  # starter cases
+just config=promptfooconfig.generated.yaml publish --name generated
+just publish-all                                              # every suite, like eval-all
+just publish_models="claude-opus-5-5|DeepSeek-V4" publish    # another set
+```
+
+[`scripts/save-run.ts`](scripts/save-run.ts) writes `runs/<id>/run.json` and
+`runs/<id>/scores.csv`. The id is the eval's start time in UTC. `run.json`
+holds the per-model scores and costs, each case's outputs, and the grader's
+reasons. It leaves out the raw Promptfoo file, which carries HTTP headers and
+local paths. To publish an earlier `results/matrix.json` without a new eval,
+run `just save-run` and commit the directory it prints.
+
+A push to `main` that changes `runs/` or `site/` starts
+[`.github/workflows/pages.yml`](.github/workflows/pages.yml). The workflow
+builds the site and deploys it to GitHub Pages. A run pushed from a branch
+goes live when the branch merges. To preview the site locally:
+
+```sh
+just site-serve    # http://localhost:8000, rebuilds on change
+```
+
+The repository's Pages source must be GitHub Actions (Settings → Pages →
+Build and deployment → Source).
+
 ## Hand-written cases
 
 [`promptfooconfig.yaml`](promptfooconfig.yaml) follows Promptfoo's
@@ -309,6 +375,8 @@ just build-cases                   # write tests/generated/*.yaml from the data
 just eval-generated                # run the generated cases on HF GLM-5.3 (HF_TOKEN)
 just eval-generated local          # the same cases on llama-server, self-graded
 just eval-generated sonnet deepseek kimi   # several models in one run, fixed grader
+just eval-generated hf-inkling     # Inkling 2 Small on Hugging Face's router (HF_TOKEN)
+just eval-generated inkling        # Inkling 2 Small on Together AI (TOGETHER_API_KEY)
 just config=promptfooconfig.generated.yaml eval-matrix   # on the hosted models
 ```
 

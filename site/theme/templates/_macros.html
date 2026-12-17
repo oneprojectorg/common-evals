@@ -1,0 +1,53 @@
+{% macro pct(passes, cases) -%}
+{{ "%.0f"|format(100 * passes / cases) }}%
+{%- endmacro %}
+
+{% macro run_meta(run) -%}
+<dl class="meta">
+  <div><dt>Run</dt><dd>{{ run.createdAt[:16]|replace("T", " ") }} UTC</dd></div>
+  <div><dt>Config</dt><dd><code>{{ run.config }}</code></dd></div>
+  <div><dt>Grader</dt><dd><code>{{ run.grader.id or "unknown" }}</code></dd></div>
+  <div><dt>Commit</dt><dd>{% if run.gitCommit %}<a href="https://github.com/oneprojectorg/common-evals/commit/{{ run.gitCommit }}"><code>{{ run.gitCommit }}</code></a>{% else %}—{% endif %}</dd></div>
+  <div><dt>Cost</dt><dd>${{ "%.2f"|format(run.cost_total) }}</dd></div>
+</dl>
+{%- endmacro %}
+
+{# Models down the side, tasks across: pass rate with the mean score under it. #}
+{% macro matrix(run) -%}
+<div class="table-wrap">
+<table class="matrix">
+  <thead>
+    <tr>
+      <th scope="col">Model</th>
+      {% for task in run.tasks %}<th scope="col" class="num">{{ task }}</th>{% endfor %}
+      <th scope="col" class="num">All</th>
+      <th scope="col" class="num">Latency</th>
+      <th scope="col" class="num">Cost</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for model in run.models %}
+    <tr>
+      <th scope="row">{{ model.name }}</th>
+      {% for task in run.tasks %}
+        {% set t = model.tasks.get(task) %}
+        {% if t %}
+        <td class="num cell" style="--rate: {{ t.passes / t.cases }}">
+          <span class="rate">{{ pct(t.passes, t.cases) }}</span>
+          <span class="sub">{{ t.passes }}/{{ t.cases }} · {{ "%.2f"|format(t.meanScore) }}</span>
+        </td>
+        {% else %}<td class="num muted">—</td>{% endif %}
+      {% endfor %}
+      <td class="num cell all" style="--rate: {{ model.passes / model.cases }}">
+        <span class="rate">{{ pct(model.passes, model.cases) }}</span>
+        <span class="sub">{{ model.passes }}/{{ model.cases }} · {{ "%.2f"|format(model.meanScore) }}</span>
+      </td>
+      <td class="num">{{ "%.1f"|format(model.meanLatencyMs / 1000) }}s</td>
+      <td class="num">${{ "%.4f"|format(model.cost.total) }}{% if model.cost.unpriced %}<span class="sub" title="{{ model.cost.unpriced }} result(s) have no provider price">grading only</span>{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+<p class="note">Each cell is the share of cases that passed every assertion, then passes/cases and the mean score from 0 to 1. Cost includes the grader's calls.</p>
+{%- endmacro %}
