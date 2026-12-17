@@ -130,9 +130,13 @@ column.
 
 **`cambridge-classification`**, from `cambridge-pb/ideas.csv`:
 
-- Keeps only the latest `PB Cycle` (PB13 today) and drops rows with an empty
-  `Project Description`. One cycle keeps the label list one a single real
-  decision configured; see Known issues for what that excludes.
+- Keeps only the latest `PB Cycle` (PB13 today). One cycle keeps the label
+  list one a single real decision configured; see Known issues for what that
+  excludes.
+- Drops ideas whose `Project Description` has fewer than 10 words ("more
+  bike!" grounds no reason), ideas whose text holds an email address or phone
+  number, and every repeat of an earlier title (83 repeats in PB13). 1,145
+  PB13 ideas leave 956 to sample from.
 - The label is `Committee`. The `{{categories}}` list is that cycle's
   distinct committees, sorted (four in PB13).
 - `{{input}}` is `Title: <Project Title>` and `Summary: <Project
@@ -207,7 +211,16 @@ datasets.
   appear in the suite.
 - **Cambridge uses the latest cycle only**, for both the rows and the
   committee list. That matches how one real decision configures its
-  categories, but it never tests other cycles' label sets.
+  categories, but it never tests other cycles' label sets. Committee names
+  also drift between cycles ("Facilities, Parks & Recreation" in PB13,
+  "Facilities, Parks, and Recreation" in PB12), so mixing cycles needs a
+  name map first.
+- **Cambridge labels can be ambiguous.** Some ideas fit two committees (a
+  water fountain by the soccer fields is labeled Community Resources, not
+  Facilities, Parks & Recreation). A failed case can be a fair disagreement
+  with the label; read the grader's reason before counting it against a model.
+- **PB13 is mid-cycle.** Every PB13 idea is "In review by PB13 Delegates", so
+  the latest cycle has no screening outcome to test yet.
 - **No merge builder.** The catalog marks Toulouse (public) and Barcelona
   (blocked) as merge-candidate sources, and merge is the task with no ground
   truth at all, but no builder exists yet.

@@ -221,6 +221,12 @@ publish *args:
 publish-all: build-cases
     just config=promptfooconfig.all.yaml grader="{{grader}}" publish_models="{{publish_models}}" publish --name all
 
+# 12 ideas per committee from Cambridge's latest cycle, seed 1: 48 cases.
+# Run the Cambridge classification suite on publish_models and publish it as one run.
+publish-cambridge:
+    node scripts/build-cases.ts --per-label 12 --seed 1 cambridge-classification
+    just config=promptfooconfig.generated.yaml grader="{{grader}}" publish_models="{{publish_models}}" publish --name cambridge
+
 # Build the results site from runs/ into site/output/.
 site:
     cd site && pipenv run pelican content
