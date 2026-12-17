@@ -11,6 +11,7 @@
   --accent: #2b5fd9;
   --pass: #1f7a4d;
   --fail: #b3261e;
+  --warn: #774c00;
   --heat: 31, 122, 77;
   /* Atkinson Hyperlegible for reading; Cascadia Code for headings, numbers, and code. */
   --font: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -29,6 +30,7 @@
     --accent: #8aacff;
     --pass: #5cc98f;
     --fail: #ff8a80;
+    --warn: #f0b85a;
     --heat: 92, 201, 143;
     color-scheme: dark;
   }
@@ -115,3 +117,8 @@ pre { font-family: var(--font); font-size: 1rem; line-height: 1.6; white-space: 
 .error { color: var(--fail); }
 
 .prose { max-width: 70ch; }
+
+/* Results the grader failed to judge: amber, never the failure red. */
+.ungraded:not(.answer), .sub.ungraded { color: var(--warn); }
+.mark.ungraded { font-weight: 700; }
+.checks li.grader-error::marker { color: var(--warn); }

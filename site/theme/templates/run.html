@@ -26,7 +26,8 @@
         {% for name in run.model_names %}
           {% set r = case.results.get(name) %}
           {% if r %}
-          <td class="num mark {{ 'pass' if r.success else 'fail' }}" title="{{ name }}: score {{ r.score }}">{{ "✓" if r.success else "✗" }}</td>
+          {% if r.ungraded %}<td class="num mark ungraded" title="{{ name }}: not graded, the grader gave no usable verdict">?</td>
+          {% else %}<td class="num mark {{ 'pass' if r.success else 'fail' }}" title="{{ name }}: score {{ r.score }}">{{ "✓" if r.success else "✗" }}</td>{% endif %}
           {% else %}<td class="num muted">—</td>{% endif %}
         {% endfor %}
       </tr>
@@ -43,13 +44,13 @@
     {% for name in run.model_names %}
       {% set r = case.results.get(name) %}
       {% if r %}
-      <div class="answer {{ 'pass' if r.success else 'fail' }}">
-        <h4>{{ name }} <span class="verdict">{{ "pass" if r.success else "fail" }} · {{ "%.2f"|format(r.score) }}</span></h4>
-        {% if r.error %}<p class="error">{{ r.error }}</p>{% endif %}
+      <div class="answer {{ 'ungraded' if r.ungraded else ('pass' if r.success else 'fail') }}">
+        <h4>{{ name }} {% if r.ungraded %}<span class="verdict ungraded">not graded: grader error</span>{% else %}<span class="verdict">{{ "pass" if r.success else "fail" }} · {{ "%.2f"|format(r.score) }}</span>{% endif %}</h4>
+        {% if r.error and not r.ungraded %}<p class="error">{{ r.error }}</p>{% endif %}
         <pre>{{ r.output }}</pre>
         <ul class="checks">
           {% for c in r.checks %}
-          <li class="{{ 'pass' if c.pass else 'fail' }}"><strong>{{ c.type }}</strong> {{ c.value }}{% if c.reason and c.type == "llm-rubric" %}<br><span class="reason">{{ c.reason }}</span>{% endif %}</li>
+          <li class="{{ 'grader-error' if c.grader_error else ('pass' if c.pass else 'fail') }}"><strong>{{ c.type }}</strong>{% if c.grader_error %} <span class="ungraded">grader error</span>{% endif %} {{ c.value }}{% if c.grader_error %}<br><span class="reason">The grader gave no usable verdict ({{ c.reason or "empty reply" }}), so this check says nothing about the answer.</span>{% elif c.reason and c.type == "llm-rubric" %}<br><span class="reason">{{ c.reason }}</span>{% endif %}</li>
           {% endfor %}
         </ul>
       </div>

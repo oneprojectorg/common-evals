@@ -323,7 +323,10 @@ just publish_models="claude-opus-5-5|DeepSeek-V4" publish    # another set
 `runs/<id>/scores.csv`. The id is the eval's start time in UTC. `run.json`
 holds the per-model scores and costs, each case's outputs, and the grader's
 reasons. It leaves out the raw Promptfoo file, which carries HTTP headers and
-local paths. To publish an earlier `results/matrix.json` without a new eval,
+local paths. When the grader gives no usable verdict on every check a result
+failed ("No output", an echoed reply format, or unparseable JSON), the site
+and `scores.csv` count that result as not graded, apart from the pass rate.
+To publish an earlier `results/matrix.json` without a new eval,
 run `just save-run` and commit the directory it prints.
 
 A push to `main` that changes `runs/` or `site/` starts

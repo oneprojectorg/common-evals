@@ -1,5 +1,10 @@
 {% macro pct(passes, cases) -%}
-{{ "%.0f"|format(100 * passes / cases) }}%
+{% if cases %}{{ "%.0f"|format(100 * passes / cases) }}%{% else %}—{% endif %}
+{%- endmacro %}
+
+{# Results the grader failed to judge; see _mark_grader_errors in plugins/eval_runs.py. #}
+{% macro ungraded(count) -%}
+{% if count %}<span class="sub ungraded" title="The grader gave no usable verdict, so these results are left out of the pass rate">{{ count }} not graded</span>{% endif %}
 {%- endmacro %}
 
 {% macro run_meta(run) -%}
@@ -9,6 +14,7 @@
   <div><dt>Grader</dt><dd><code>{{ run.grader.id or "unknown" }}</code></dd></div>
   <div><dt>Commit</dt><dd>{% if run.gitCommit %}<a href="https://github.com/oneprojectorg/common-evals/commit/{{ run.gitCommit }}"><code>{{ run.gitCommit }}</code></a>{% else %}—{% endif %}</dd></div>
   <div><dt>Cost</dt><dd>${{ "%.2f"|format(run.cost_total) }}</dd></div>
+  {% if run.ungraded_total %}<div><dt>Not graded</dt><dd class="ungraded">{{ run.ungraded_total }} result{{ "s" if run.ungraded_total != 1 }} (grader error)</dd></div>{% endif %}
 </dl>
 {%- endmacro %}
 
@@ -32,15 +38,17 @@
       {% for task in run.tasks %}
         {% set t = model.tasks.get(task) %}
         {% if t %}
-        <td class="num cell" style="--rate: {{ t.passes / t.cases }}">
+        <td class="num cell" style="--rate: {{ t.passes / t.cases if t.cases else 0 }}">
           <span class="rate">{{ pct(t.passes, t.cases) }}</span>
           <span class="sub">{{ t.passes }}/{{ t.cases }} · {{ "%.2f"|format(t.meanScore) }}</span>
+          {{ ungraded(t.ungraded) }}
         </td>
         {% else %}<td class="num muted">—</td>{% endif %}
       {% endfor %}
-      <td class="num cell all" style="--rate: {{ model.passes / model.cases }}">
+      <td class="num cell all" style="--rate: {{ model.passes / model.cases if model.cases else 0 }}">
         <span class="rate">{{ pct(model.passes, model.cases) }}</span>
         <span class="sub">{{ model.passes }}/{{ model.cases }} · {{ "%.2f"|format(model.meanScore) }}</span>
+        {{ ungraded(model.ungraded) }}
       </td>
       {# Cached answers carry no real latency; older runs stored 0 for them. #}
       <td class="num">{% if model.meanLatencyMs %}{{ "%.1f"|format(model.meanLatencyMs / 1000) }}s{% if model.cached %}<span class="sub">{{ model.cached }} cached</span>{% endif %}{% else %}<span class="muted" title="Every answer came from Promptfoo's cache">cached</span>{% endif %}</td>
@@ -50,5 +58,5 @@
   </tbody>
 </table>
 </div>
-<p class="note">Each cell is the share of cases that passed every assertion, then passes/cases and the mean score from 0 to 1. Cost includes the grader's calls.</p>
+<p class="note">Each cell is the share of graded cases that passed every assertion, then passes/cases and the mean score from 0 to 1. "Not graded" counts results where the grader gave no usable verdict; they are left out of the pass rate, not counted as failures. Cost includes the grader's calls.</p>
 {%- endmacro %}
