@@ -12,7 +12,9 @@
   --pass: #1f7a4d;
   --fail: #b3261e;
   --heat: 31, 122, 77;
-  --font: "Cascadia Code", "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Atkinson Hyperlegible for reading; Cascadia Code for headings, numbers, and code. */
+  --font: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Cascadia Code", "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   color-scheme: light;
 }
 
@@ -50,7 +52,8 @@ body {
 }
 
 a { color: var(--accent); }
-code, pre { font-family: var(--font); font-size: 0.95em; }
+code { font-family: var(--mono); font-size: 0.9em; }
+h1, h2, .brand, .num { font-family: var(--mono); }
 
 .site-header, .content, .site-footer { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
 .site-header { padding-top: 12px; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
@@ -103,7 +106,7 @@ h2 { font-size: 1.25rem; margin: 36px 0 12px; }
 .verdict { font-weight: 400; font-size: 0.9rem; }
 .answer.pass .verdict { color: var(--pass); }
 .answer.fail .verdict { color: var(--fail); }
-pre { white-space: pre-wrap; word-break: break-word; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; margin: 0; max-height: 360px; overflow: auto; }
+pre { font-family: var(--font); font-size: 1rem; line-height: 1.6; white-space: pre-wrap; word-break: break-word; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; margin: 0; max-height: 360px; overflow: auto; }
 .checks { margin: 8px 0 0; padding-left: 18px; font-size: 0.95rem; }
 .checks li.pass::marker { color: var(--pass); }
 .checks li.fail::marker { color: var(--fail); }
@@ -111,4 +114,4 @@ pre { white-space: pre-wrap; word-break: break-word; background: var(--bg); bord
 .reason { color: var(--muted); }
 .error { color: var(--fail); }
 
-.prose { max-width: 72ch; }
+.prose { max-width: 70ch; }
