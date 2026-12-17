@@ -8,24 +8,16 @@
 // the grading calls and never prints a dollar total. This script sums both:
 // provider cost from each result, and grading cost from each rubric call's
 // tokens times the grader's price per million tokens. The defaults are the
-// GLM-5.3 prices on Together AI; pass --grader-in/--grader-out when grading
-// with another model.
+// GLM-5.3 prices on Hugging Face's router (the cheapest live route, a floor);
+// pass --grader-in/--grader-out when grading with another model.
 
 import { float, parse, string } from "@thi.ng/args";
-import { readFile } from "node:fs/promises";
-
-interface ModelCost {
-	cases: number;
-	provider: number;
-	graderPrompt: number;
-	graderCompletion: number;
-	unpriced: number;
-}
+import { type ModelCost, graderCost as priceGrading, modelCosts, readResultsFile, resultItems } from "./lib/promptfoo.ts";
 
 const specs = {
 	input: string({ alias: "i", desc: "Promptfoo results JSON", default: "results/matrix.json" }),
-	graderIn: float({ desc: "Grader price per 1M prompt tokens", default: 1.4 }),
-	graderOut: float({ desc: "Grader price per 1M completion tokens", default: 4.4 }),
+	graderIn: float({ desc: "Grader price per 1M prompt tokens", default: 0.9 }),
+	graderOut: float({ desc: "Grader price per 1M completion tokens", default: 4.0 }),
 };
 
 const main = async (): Promise<number> => {
@@ -35,36 +27,10 @@ const main = async (): Promise<number> => {
 	if (!parsed) return 0;
 	const { result: opts } = parsed;
 
-	const json = JSON.parse(await readFile(opts.input, "utf8")) as Record<string, unknown>;
-	const results = (json.results ?? json) as Record<string, unknown>;
-	const items = (Array.isArray(results) ? results : results.results) as
-		| Record<string, unknown>[]
-		| undefined;
-	if (!Array.isArray(items)) throw new Error("no results array in input; is this a Promptfoo output file?");
-
-	const models = new Map<string, ModelCost>();
-	for (const item of items) {
-		const provider = item.provider as Record<string, unknown> | string | undefined;
-		const model =
-			typeof provider === "string"
-				? provider
-				: String(provider?.label ?? provider?.id ?? "unknown");
-		const entry = models.get(model) ?? { cases: 0, provider: 0, graderPrompt: 0, graderCompletion: 0, unpriced: 0 };
-		entry.cases += 1;
-		if (typeof item.cost === "number" && Number.isFinite(item.cost)) entry.provider += item.cost;
-		else entry.unpriced += 1;
-		const grading = (item.gradingResult ?? {}) as Record<string, unknown>;
-		for (const comp of (grading.componentResults ?? []) as Record<string, unknown>[]) {
-			const tokens = comp.tokensUsed as Record<string, number> | undefined;
-			entry.graderPrompt += tokens?.prompt ?? 0;
-			entry.graderCompletion += tokens?.completion ?? 0;
-		}
-		models.set(model, entry);
-	}
+	const models = modelCosts(resultItems(await readResultsFile(opts.input)));
 
 	const usd = (value: number): string => `$${value.toFixed(4)}`;
-	const graderCost = (entry: ModelCost): number =>
-		(entry.graderPrompt * opts.graderIn + entry.graderCompletion * opts.graderOut) / 1e6;
+	const graderCost = (entry: ModelCost): number => priceGrading(entry, opts.graderIn, opts.graderOut);
 
 	const rows = [...models.entries()].sort(
 		(a, b) => b[1].provider + graderCost(b[1]) - (a[1].provider + graderCost(a[1])),
