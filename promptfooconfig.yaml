@@ -74,8 +74,10 @@ providers:
     label: Hugging Face Qwen3.6 35B A3B
     config: { showThinking: false, inputCost: 1.0e-7, outputCost: 9.5e-7 }
   # Apertus, the Swiss AI Initiative's open model. Not on Together AI
-  # (checked 2026-11); the router serves it through publicai and
-  # featherless-ai. The local recipes run its 8B sibling via llama-server.
+  # (checked 2026-11). The router served it through publicai and
+  # featherless-ai until 2026-12; on 2026-12-17 no provider served it (400
+  # model_not_supported), so it is out of the published set until one
+  # returns. The local recipes run its 8B sibling via llama-server.
   - id: huggingface:chat:swiss-ai/Apertus-v1.5-70B
     label: Hugging Face Apertus v1.5 70B
     config: { showThinking: false, inputCost: 8.2e-7, outputCost: 2.92e-6 }

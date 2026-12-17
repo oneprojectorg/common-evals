@@ -165,7 +165,9 @@ just eval-hf-mistral   # Mistral Large 4
 
 Apertus v1.5 70B, the Swiss AI Initiative's open model, runs only through the
 router — Together AI does not host the Apertus family. It is the hosted
-sibling of the 8B model the local recipes serve with llama-server. Mistral
+sibling of the 8B model the local recipes serve with llama-server. On
+2026-12-17 no router provider served it, so `eval-hf-apertus` fails with
+`400 model_not_supported` until one returns. Mistral
 Large 4 is router-only too, served through Mistral's own route.
 
 `eval-hf-glm` pins its grader to the Hugging Face-served GLM-5.3, which is now
@@ -296,9 +298,9 @@ the top of the [`justfile`](justfile):
 | Kimi K3 | Hugging Face's router |
 | GLM-5.3 Flash | Hugging Face's router |
 | Mistral Large 4 | Hugging Face's router |
-| Apertus v1.5 70B | Hugging Face's router |
 
-The set needs `ANTHROPIC_API_KEY` and `HF_TOKEN`. When a key is missing,
+Apertus v1.5 70B is out of the set: no router provider served it on
+2026-12-17. The set needs `ANTHROPIC_API_KEY` and `HF_TOKEN`. When a key is missing,
 `publish` stops before it runs any model, so a run never publishes only part
 of the set. A failing case does not stop `publish`; it is part of the run.
 The default grader is GLM-5.3, so the GLM-5.3 Flash row is judged by its

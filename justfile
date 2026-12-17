@@ -26,13 +26,13 @@ export OPENAI_MAX_TOKENS := env("OPENAI_MAX_TOKENS", "4096")
 config := "promptfooconfig.yaml"
 
 # The models `publish` runs, as one --filter-providers pattern: Claude Opus 5.5,
-# Claude Sonnet 5.5, and, on Hugging Face's router, Kimi K3, GLM-5.3 Flash,
-# Mistral Large 4, and Apertus v1.5 70B. The router hosts all four open models
-# (Mistral Large 4 and Apertus only there), so the set needs ANTHROPIC_API_KEY
-# and HF_TOKEN, which the grader uses too.
+# Claude Sonnet 5.5, and, on Hugging Face's router, Kimi K3, GLM-5.3 Flash, and
+# Mistral Large 4 (router-only). The set needs ANTHROPIC_API_KEY and HF_TOKEN,
+# which the grader uses too. Apertus v1.5 70B is out until a router provider
+# serves it again (none did on 2026-12-17).
 # Override it per run, for example
 #   just publish_models="claude-opus-5-5|DeepSeek-V4" publish
-publish_models := "claude-opus-5-5|claude-sonnet-5-5|huggingface:.*Kimi-K3$|huggingface:.*GLM-5.3-Flash|huggingface:.*Mistral-Large-4|huggingface:.*Apertus"
+publish_models := "claude-opus-5-5|claude-sonnet-5-5|huggingface:.*Kimi-K3$|huggingface:.*GLM-5.3-Flash|huggingface:.*Mistral-Large-4"
 
 # Limits eval-matrix to these providers (a --filter-providers pattern) instead
 # of every provider whose key is set. `publish` sets it to publish_models.
