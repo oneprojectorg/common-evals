@@ -88,6 +88,11 @@ const classificationCase = (description: string, text: string, categories: strin
 	],
 });
 
+/** Fewest words a Cambridge idea's description needs to become a case. */
+const MIN_IDEA_WORDS = 10;
+/** An email address or a US phone number in resident text. */
+const CONTACT_PATTERN = /[\w.+-]+@[\w-]+\.\w+|\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}/;
+
 const cambridgeClassification: Builder = async (perLabel, rng) => {
 	// The Socrata CSV export uses display names ("PB Cycle"), not API field names.
 	const all = await readCsv(join(RAW, "cambridge-pb", "ideas.csv"));
@@ -95,7 +100,18 @@ const cambridgeClassification: Builder = async (perLabel, rng) => {
 	// Committees changed across cycles; use the latest cycle's set so the
 	// label list is one a single decision would actually configure.
 	const latest = Math.max(...all.map((r) => Number(r["PB Cycle"])));
-	const rows = all.filter((r) => Number(r["PB Cycle"]) === latest && r["Project Description"]?.trim());
+	// Drop ideas too short to ground a reason ("more bike!"), ideas whose text
+	// carries an email or phone number, and repeats of an earlier title.
+	const seen = new Set<string>();
+	const rows = all.filter((r) => {
+		const description = r["Project Description"]?.trim() ?? "";
+		if (Number(r["PB Cycle"]) !== latest || description.split(/\s+/).length < MIN_IDEA_WORDS) return false;
+		if (CONTACT_PATTERN.test(`${r["Project Title"]} ${description}`)) return false;
+		const title = r["Project Title"].trim().toLowerCase().replace(/\s+/g, " ");
+		if (seen.has(title)) return false;
+		seen.add(title);
+		return true;
+	});
 	const categories = [...new Set(rows.map((r) => r.Committee.trim()).filter(Boolean))].sort();
 	return samplePerLabel(rows, "Committee", perLabel, rng).map((row) => {
 		const label = row.Committee.trim();
