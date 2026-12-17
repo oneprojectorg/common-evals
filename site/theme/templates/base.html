@@ -4,18 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{{ SITENAME }}{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cascadia+Code:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/pure-min.css" integrity="sha384-X38yfunGUhNzHpBaEBsWLO+A0HDYOQi8ufWDkZ0k9e0eXz/tH3II7uKZ9msv++Ls" crossorigin="anonymous">
   <link rel="stylesheet" href="{{ SITEURL }}/theme/css/site.css">
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="{{ SITEURL }}/">{{ SITENAME }}</a>
-    <nav>
-      <a href="{{ SITEURL }}/#runs">Runs</a>
-      {% for p in pages %}<a href="{{ SITEURL }}/{{ p.url }}">{{ p.title }}</a>{% endfor %}
-      <a href="https://github.com/oneprojectorg/common-evals">GitHub</a>
-    </nav>
+    <div class="pure-menu pure-menu-horizontal">
+      <a class="pure-menu-heading brand" href="{{ SITEURL }}/">{{ SITENAME }}</a>
+      <ul class="pure-menu-list">
+        <li class="pure-menu-item"><a class="pure-menu-link" href="{{ SITEURL }}/#runs">Runs</a></li>
+        {% for p in pages %}<li class="pure-menu-item"><a class="pure-menu-link" href="{{ SITEURL }}/{{ p.url }}">{{ p.title }}</a></li>{% endfor %}
+        <li class="pure-menu-item"><a class="pure-menu-link" href="https://github.com/oneprojectorg/common-evals">GitHub</a></li>
+      </ul>
+    </div>
   </header>
-  <main>
+  <main class="content">
     {% block content %}{% endblock %}
   </main>
   <footer class="site-footer">
