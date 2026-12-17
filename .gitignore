@@ -15,3 +15,9 @@ node_modules/
 # Built decks and rendered diagrams; rebuild with `just rigor-presentation`.
 presentations/*.html
 presentations/diagrams/*.svg
+# Results site build output and its virtualenv; rebuild with `just site`.
+site/output/
+site/.venv/
+__pycache__/
+# Local environment files; keys belong in .env.local.
+.env

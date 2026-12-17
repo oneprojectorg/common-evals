@@ -29,3 +29,7 @@ brew "plantuml"
 # back to a system sans and serif.
 cask "font-roboto"
 cask "font-roboto-serif"
+
+# Builds the results site in site/ with Pelican; see `just site`. pipenv also
+# installs the Python version that site/Pipfile asks for.
+brew "pipenv"

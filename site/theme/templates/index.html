@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% from "_macros.html" import matrix, run_meta, pct %}
+{% block content %}
+{% if latest_run %}
+<section>
+  <h1>Latest run</h1>
+  {{ run_meta(latest_run) }}
+  {{ matrix(latest_run) }}
+  <p><a href="{{ SITEURL }}/{{ latest_run.url }}">See every case and the grader's reasons →</a></p>
+</section>
+{% else %}
+<section>
+  <h1>No runs yet</h1>
+  <p>Run <code>just publish</code> to evaluate the models and publish the first run.</p>
+</section>
+{% endif %}
+
+<section id="runs">
+  <h2>All runs</h2>
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Run</th>
+        <th scope="col">Config</th>
+        <th scope="col" class="num">Models</th>
+        <th scope="col" class="num">Pass rate</th>
+        <th scope="col" class="num">Cost</th>
+        <th scope="col">Download</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for run in eval_runs %}
+      <tr>
+        <td><a href="{{ SITEURL }}/{{ run.url }}">{{ run.createdAt[:16]|replace("T", " ") }}</a>{% if run.name %} <span class="tag">{{ run.name }}</span>{% endif %}</td>
+        <td><code>{{ run.config }}</code></td>
+        <td class="num">{{ run.models|length }}</td>
+        <td class="num">{{ pct(run.passes, run.cases_total) }}</td>
+        <td class="num">${{ "%.2f"|format(run.cost_total) }}</td>
+        <td><a href="{{ SITEURL }}/{{ run.url }}scores.csv">CSV</a> · <a href="{{ SITEURL }}/{{ run.url }}run.json">JSON</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+{% endblock %}
