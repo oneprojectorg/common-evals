@@ -60,6 +60,9 @@ const recordedGrader = (items: ResultItem[]): string => {
 	return "";
 };
 
+/** Promptfoo served the answer from its cache, so its latency is not the model's. */
+const isCached = (item: ResultItem): boolean => Boolean((item.response as Record<string, unknown> | undefined)?.cached);
+
 const caseResult = (item: ResultItem) => {
 	const response = (item.response ?? {}) as Record<string, unknown>;
 	const grading = (item.gradingResult ?? {}) as Record<string, unknown>;
@@ -79,6 +82,7 @@ const caseResult = (item: ResultItem) => {
 		output: typeof response.output === "string" ? response.output : JSON.stringify(response.output ?? ""),
 		error: item.error ? String(item.error) : "",
 		latencyMs: Number(item.latencyMs ?? 0),
+		cached: isCached(item),
 		checks,
 	};
 };
@@ -102,11 +106,18 @@ const main = async (): Promise<number> => {
 	const costs = modelCosts(items);
 	const tasks = [...new Set(rows.map((row) => row.task))].sort();
 
+	// Latency of live calls only; cached answers return in a few milliseconds.
 	const latency = new Map<string, number[]>();
+	const cachedCount = new Map<string, number>();
 	for (const item of items) {
-		const list = latency.get(modelName(item)) ?? [];
+		const name = modelName(item);
+		if (isCached(item)) {
+			cachedCount.set(name, (cachedCount.get(name) ?? 0) + 1);
+			continue;
+		}
+		const list = latency.get(name) ?? [];
 		list.push(Number(item.latencyMs ?? 0));
-		latency.set(modelName(item), list);
+		latency.set(name, list);
 	}
 
 	const models = [...costs.keys()].sort().map((name) => {
@@ -127,7 +138,8 @@ const main = async (): Promise<number> => {
 			passes: all.passes,
 			meanScore: round(all.scoreSum / all.cases, 3),
 			tasks: byTask,
-			meanLatencyMs: Math.round(latencies.reduce((sum, value) => sum + value, 0) / (latencies.length || 1)),
+			meanLatencyMs: latencies.length ? Math.round(latencies.reduce((sum, value) => sum + value, 0) / latencies.length) : null,
+			cached: cachedCount.get(name) ?? 0,
 			cost: { provider: round(cost.provider), grading: round(grading), total: round(cost.provider + grading), unpriced: cost.unpriced },
 		};
 	});

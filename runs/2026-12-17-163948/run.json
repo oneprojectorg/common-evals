@@ -39,7 +39,8 @@
      "meanScore": 1
     }
    },
-   "meanLatencyMs": 2,
+   "meanLatencyMs": null,
+   "cached": 11,
    "cost": {
     "provider": 0.0665,
     "grading": 0.0436,
@@ -69,7 +70,8 @@
      "meanScore": 0.958
     }
    },
-   "meanLatencyMs": 2,
+   "meanLatencyMs": null,
+   "cached": 11,
    "cost": {
     "provider": 0.0307,
     "grading": 0.0487,
@@ -100,6 +102,7 @@
     }
    },
    "meanLatencyMs": 2630,
+   "cached": 0,
    "cost": {
     "provider": 0.0013,
     "grading": 0.049,
@@ -130,6 +133,7 @@
     }
    },
    "meanLatencyMs": 2287,
+   "cached": 0,
    "cost": {
     "provider": 0.0106,
     "grading": 0.047,
@@ -160,6 +164,7 @@
     }
    },
    "meanLatencyMs": 3968,
+   "cached": 0,
    "cost": {
     "provider": 0.0264,
     "grading": 0.0432,
@@ -180,6 +185,7 @@
      "output": "This proposal would rebuild the twelve rotted, unusable raised beds at the Linden Park community garden in Columbus, OH, and add a water line so gardeners no longer have to carry water from the recreation center. About forty households that use the garden would benefit, and the Linden Garden Club will maintain the beds after the rebuild. The requested budget is $18,500.",
      "error": "",
      "latencyMs": 11,
+     "cached": true,
      "checks": [
       {
        "type": "llm-rubric",
@@ -210,6 +216,7 @@
      "output": "This proposal would rebuild the twelve rotted, unusable raised beds at the Linden Park community garden and add a water line, so gardeners no longer have to carry water from the recreation center. About forty households use the garden, and the Linden Garden Club would maintain the beds after the rebuild. The requested budget is $18,500 USD, from the $250,000 Linden Neighborhood Improvement Fund 2026.",
      "error": "",
      "latencyMs": 12,
+     "cached": true,
      "checks": [
       {
        "type": "llm-rubric",
@@ -240,6 +247,7 @@
      "output": "The proposal would rebuild twelve rotted, unusable raised beds at the Linden Park community garden and add a water line so gardeners no longer need to carry water from the recreation center. It benefits the roughly forty households that use the garden, with ongoing maintenance provided by the Linden Garden Club. Requested budget: $18,500 USD.",
      "error": "",
      "latencyMs": 1527,
+     "cached": false,
      "checks": [
       {
        "type": "llm-rubric",
@@ -270,6 +278,7 @@
      "output": "This proposal would rebuild the twelve rotted, unusable raised beds at the Linden Park community garden and install a water line, eliminating the need for gardeners to carry water from the recreation center. It benefits the roughly forty households that use the garden, with the Linden Garden Club committed to maintaining the beds after the rebuild. The requested budget is $18,500 USD.",
      "error": "",
      "latencyMs": 2717,
+     "cached": false,
      "checks": [
       {
        "type": "llm-rubric",
@@ -300,6 +309,7 @@
      "output": "This proposal would rebuild the twelve rotted raised beds at the Linden Park community garden and install a water line so gardeners no longer need to carry water from the recreation center. The improvements benefit approximately forty households who use the garden, with the Linden Garden Club committing to maintain the beds after the rebuild. The requested budget is $18,500.",
      "error": "",
      "latencyMs": 4664,
+     "cached": false,
      "checks": [
       {
        "type": "llm-rubric",
@@ -337,6 +347,7 @@
      "output": "This proposal would replace the painted crossing on Dunmore Avenue in front of Maplewood Elementary with a raised crosswalk and flashing beacons, since drivers routinely ignore the current crossing. It would benefit students, parents, and others crossing at the school, and the school's safety committee gathered 230 signatures in support. No budget was provided in the submission.",
      "error": "",
      "latencyMs": 2,
+     "cached": true,
      "checks": [
       {
        "type": "llm-rubric",
@@ -367,6 +378,7 @@
      "output": "This proposal would build a raised crosswalk with flashing beacons on Dunmore Avenue in front of Maplewood Elementary in Columbus, OH, where drivers routinely ignore the current painted crossing. It would make crossing safer for people walking to and from the school, and 230 people signed a petition gathered by the school's parent safety committee. No budget is specified in the proposal.",
      "error": "",
      "latencyMs": 1,
+     "cached": true,
      "checks": [
       {
        "type": "llm-rubric",
@@ -397,6 +409,7 @@
      "output": "The proposal would build a raised crosswalk with flashing beacons on Dunmore Avenue in front of Maplewood Elementary, where drivers routinely ignore the existing painted crossing. It would primarily benefit students and families at the school, whose safety committee collected 230 supporting signatures. No budget amount is specified in the proposal.",
      "error": "",
      "latencyMs": 2284,
+     "cached": false,
      "checks": [
       {
        "type": "llm-rubric",
@@ -427,6 +440,7 @@
      "output": "This proposal would install a raised crosswalk with flashing beacons on Dunmore Avenue in front of Maplewood Elementary, replacing the existing painted crossing that drivers routinely ignore. Students, families, and others crossing to the school would benefit from safer passage, and the change has documented community support through 230 signatures collected by the school's parent safety committee. No budget amount was specified in the proposal.",
      "error": "",
      "latencyMs": 2942,
+     "cached": false,
      "checks": [
       {
        "type": "llm-rubric",
@@ -457,6 +471,7 @@
      "output": "This proposal would build a raised crosswalk with flashing beacons on Dunmore Avenue in front of Maplewood Elementary to address drivers routinely ignoring the existing painted crossing. It would benefit Maplewood Elementary students, parents, and neighborhood pedestrians, as shown by 230 signatures collected by the school's safety committee. The proposal does not specify a requested budget amount.",
      "error": "",
      "latencyMs": 3419,
+     "cached": false,
      "checks": [
       {
        "type": "llm-rubric",
@@ -494,6 +509,7 @@
      "output": "This proposal would start a one-year pilot of weekly food scrap pickup for 300 Linden households, with buckets provided and the service run through existing community center staff. It is modeled on a Franklinton program, and the finished compost could go to the community garden at Linden Park. Households that lack the space or time to compost at home would benefit, along with the garden. The requested budget is $31,000 of the $250,000 fund.",
      "error": "The output correctly states the core change (weekly food-scrap pickup pilot for 300 Linden households with buckets provided), includes the $31,000 one-year budget, and omits the personal history, 2014 program, and cousin. However, it contains 4 sentences ('...community center staff.' / '...Linden Park.' / '...along with the garden.' / '...$250,000 fund.'), exceeding the 2-3 sentence limit specified in the rubric.",
      "latencyMs": 1,
+     "cached": true,
      "checks": [
       {
        "type": "llm-rubric",
@@ -524,6 +540,7 @@
      "output": "This proposal would launch a one-year pilot of weekly food scrap pickup for 300 Linden households, modeled on Franklinton's program, with buckets provided and the service run by existing community center staff. It would mainly help residents who lack the space or time for backyard composting, and the finished compost could go to the community garden at Linden Park. The requested budget is $31,000.",
      "error": "",
      "latencyMs": 1,
+     "cached": true,
      "checks": [
       {
        "type": "llm-rubric",
@@ -554,6 +571,7 @@
      "output": "This proposal would launch a one-year pilot providing weekly food scrap pickup for 300 Linden households, with collection buckets supplied and the service run by existing community center staff, modeled on a similar program in Franklinton. Participating households benefit from convenient composting without needing to buy their own bins, and finished compost would go to the community garden at Linden Park. Requested budget: $31,000 USD to cover one year.",
      "error": "",
      "latencyMs": 6108,
+     "cached": false,
      "checks": [
       {
        "type": "llm-rubric",
@@ -584,6 +602,7 @@
      "output": "This proposal would create a weekly food scrap pickup pilot for 300 Linden households, with buckets provided and the program run through existing community center staff, modeled on Franklinton's curbside composting program. It would benefit Linden residents who lack the space, time, or equipment to compost at home, and the finished compost would supply the community garden at Linden Park. The requested budget is $31,000 to cover one year of the pilot.",
      "error": "",
      "latencyMs": 1360,
+     "cached": false,
      "checks": [
       {
        "type": "llm-rubric",
@@ -614,6 +633,7 @@
      "output": "This proposal would establish a one-year weekly food scrap pickup pilot for 300 Linden households, providing collection buckets and using existing community center staff, with the finished compost directed to the Linden Park community garden. It would benefit Linden residents who lack the space or time for backyard composting, modeled after Franklinton's program. The requested budget is $31,000 USD.",
      "error": "",
      "latencyMs": 3264,
+     "cached": false,
      "checks": [
       {
        "type": "llm-rubric",
@@ -651,6 +671,7 @@
      "output": "This proposal would replace the peeling paint and graffiti tags on the Hudson Street railroad underpass in Columbus, OH with murals by three commissioned local artists. Paid high-school art student apprentices would assist, and the designs would be chosen at a community meeting. The summary does not name specific beneficiaries beyond the neighborhood community and the students and local artists involved. The requested budget is $22,000 USD, about 9% of the $250,000 fund.",
      "error": "",
      "latencyMs": 1,
+     "cached": true,
      "checks": [
       {
        "type": "llm-rubric",
@@ -681,6 +702,7 @@
      "output": "This proposal would commission three local artists to paint murals on the Hudson Street railroad underpass in Columbus, OH, which is currently covered in peeling paint and tags. High-school art students would work as paid apprentices, and the community would choose the designs at a public meeting. The requested budget is $22,000.",
      "error": "",
      "latencyMs": 1,
+     "cached": true,
      "checks": [
       {
        "type": "llm-rubric",
@@ -711,6 +733,7 @@
      "output": "The proposal would commission three local artists to paint murals on the currently peeling and tagged Hudson Street railroad underpass, with designs selected at a community meeting. It benefits the local artists hired, high-school art students who would serve as paid apprentices, and the neighborhood through an improved public space. The requested budget is $22,000 USD.",
      "error": "",
      "latencyMs": 1912,
+     "cached": false,
      "checks": [
       {
        "type": "llm-rubric",
@@ -741,6 +764,7 @@
      "output": "This proposal would transform the Hudson Street railroad underpass—currently covered in peeling paint and tags—into a community art space by commissioning three local artists to paint murals there. It benefits neighborhood residents with an improved public space, gives local artists paid work, and provides high-school art students paid apprenticeships, with mural designs chosen at a community meeting. The requested budget is $22,000 USD.",
      "error": "",
      "latencyMs": 1828,
+     "cached": false,
      "checks": [
       {
        "type": "llm-rubric",
@@ -771,6 +795,7 @@
      "output": "This proposal would commission three local artists to paint murals on the Hudson Street railroad underpass, replacing its current peeling paint and tags with designs selected at a community meeting. It benefits the commissioned artists, high-school students hired as paid apprentices, and community members who participate in choosing the designs. The requested budget is $22,000.",
      "error": "",
      "latencyMs": 3507,
+     "cached": false,
      "checks": [
       {
        "type": "llm-rubric",
@@ -808,6 +833,7 @@
      "output": "CLASSIFICATION: Parks & Green Spaces\n\nRationale: The proposal rebuilds the raised beds of a community garden inside Linden Park and adds a water line. That is an improvement to a green space within a park, and nothing in it points mainly to transportation, arts, or youth education.",
      "error": "",
      "latencyMs": 2,
+     "cached": true,
      "checks": [
       {
        "type": "llm-rubric",
@@ -838,6 +864,7 @@
      "output": "CLASSIFICATION: Parks & Green Spaces\n\nRationale: The proposal rebuilds the raised beds and adds a water line at the community garden in Linden Park. That is a direct improvement to a park and green space.",
      "error": "",
      "latencyMs": 1,
+     "cached": true,
      "checks": [
       {
        "type": "llm-rubric",
@@ -868,6 +895,7 @@
      "output": "CLASSIFICATION: Parks & Green Spaces\n\nThe proposal rebuilds raised beds and adds a water line at the Linden Park community garden, which is a direct improvement to a park's green space infrastructure.",
      "error": "",
      "latencyMs": 1193,
+     "cached": false,
      "checks": [
       {
        "type": "llm-rubric",
@@ -898,6 +926,7 @@
      "output": "CLASSIFICATION: Parks & Green Spaces\n\nRationale: The proposal concerns rebuilding raised beds and adding a water line at the community garden in Linden Park, which is a park-based green space improvement.",
      "error": "",
      "latencyMs": 1432,
+     "cached": false,
      "checks": [
       {
        "type": "llm-rubric",
@@ -928,6 +957,7 @@
      "output": "CLASSIFICATION: Parks & Green Spaces\nThe proposal requests rebuilding raised beds and installing a water line at the Linden Park community garden, which is a direct improvement to a park green space.",
      "error": "",
      "latencyMs": 4085,
+     "cached": false,
      "checks": [
       {
        "type": "llm-rubric",
@@ -965,6 +995,7 @@
      "output": "CLASSIFICATION: Streets & Transportation\n\nRationale: The proposal asks for a curb-protected bike lane on a specific street segment (Cleveland Avenue between 11th Avenue and Hudson Street), with the stated aim of improving cyclist safety. That is a street and transportation infrastructure change. It mentions the high school and library only as the places the lane would connect, so Youth & Education and Arts & Culture do not fit as the primary category.",
      "error": "",
      "latencyMs": 2,
+     "cached": true,
      "checks": [
       {
        "type": "llm-rubric",
@@ -995,6 +1026,7 @@
      "output": "CLASSIFICATION: Streets & Transportation\n\nRationale: The proposal asks for a curb-protected bike lane on a specific stretch of Cleveland Avenue, from 11th Avenue to Hudson Street, to address cyclist safety after three cyclists were hit there last year. That is street infrastructure. It would connect a high school and a library, but the change itself is a transportation improvement, not an education program.",
      "error": "",
      "latencyMs": 1,
+     "cached": true,
      "checks": [
       {
        "type": "llm-rubric",
@@ -1025,6 +1057,7 @@
      "output": "CLASSIFICATION: Streets & Transportation\n\nThe proposal's core change is transportation infrastructure: a curb-protected bike lane on Cleveland Avenue between 11th Avenue and Hudson Street, citing cyclist safety on that corridor. While it mentions the lane would connect a high school and a library, the requested change itself is a street improvement, making Streets & Transportation the best fit.",
      "error": "",
      "latencyMs": 2424,
+     "cached": false,
      "checks": [
       {
        "type": "llm-rubric",
@@ -1055,6 +1088,7 @@
      "output": "CLASSIFICATION: Streets & Transportation\n\nRationale: The proposal requests a curb-protected bike lane on Cleveland Avenue, which is road infrastructure aimed at cyclist safety and connectivity — a clear transportation project. The connection to the high school and library is incidental to the core request.",
      "error": "",
      "latencyMs": 2369,
+     "cached": false,
      "checks": [
       {
        "type": "llm-rubric",
@@ -1085,6 +1119,7 @@
      "output": "CLASSIFICATION: Streets & Transportation\nThe proposal requests a curb-protected bike lane on Cleveland Avenue, which is street and transportation infrastructure.",
      "error": "",
      "latencyMs": 3955,
+     "cached": false,
      "checks": [
       {
        "type": "llm-rubric",
@@ -1122,6 +1157,7 @@
      "output": "CLASSIFICATION: Youth & Education\n\nRationale: The proposal pays tutors to give free homework help to middle-school students. Its main purpose is the education of young people. The library is only where the tutoring happens, so the location does not make it Arts & Culture or Other.",
      "error": "",
      "latencyMs": 1,
+     "cached": true,
      "checks": [
       {
        "type": "llm-rubric",
@@ -1152,6 +1188,7 @@
      "output": "CLASSIFICATION: Youth & Education\n\nRationale: The proposal funds free after-school homework tutoring for middle-school students, which is a direct youth and education service. The library is just the venue, so it doesn't change the category.",
      "error": "",
      "latencyMs": 1,
+     "cached": true,
      "checks": [
       {
        "type": "llm-rubric",
@@ -1182,6 +1219,7 @@
      "output": "CLASSIFICATION: Youth & Education\n\nThe proposal funds part-time tutors to provide free homework help for middle-school students, a direct educational service for youth. Although it takes place at the Linden branch library, the library is only the venue; the core activity is academic support for students, which fits Youth & Education rather than any other category.",
      "error": "",
      "latencyMs": 2842,
+     "cached": false,
      "checks": [
       {
        "type": "llm-rubric",
@@ -1212,6 +1250,7 @@
      "output": "CLASSIFICATION: Youth & Education\nThe proposal funds part-time tutors to provide free after-school homework help for middle-school students, directly supporting youth education.",
      "error": "",
      "latencyMs": 3441,
+     "cached": false,
      "checks": [
       {
        "type": "llm-rubric",
@@ -1242,6 +1281,7 @@
      "output": "CLASSIFICATION: Youth & Education\nRationale: The proposal funds tutors to provide free after-school homework help for middle-school students, which is an educational program serving youth.",
      "error": "",
      "latencyMs": 1205,
+     "cached": false,
      "checks": [
       {
        "type": "llm-rubric",
@@ -1279,6 +1319,7 @@
      "output": "CLASSIFICATION: Other\n\nRationale: The proposal funds translation of the fund's own proposal form, voting guide, and results page so more Linden residents can participate. It is about access to the decision process itself. It does not concern parks, streets or transportation, arts and culture, or youth and education, so Other is the best fit.",
      "error": "",
      "latencyMs": 1,
+     "cached": true,
      "checks": [
       {
        "type": "llm-rubric",
@@ -1309,6 +1350,7 @@
      "output": "CLASSIFICATION: Other\n\nRationale: The proposal pays for professional translation of the fund's own proposal form, voting guide, and results page into Somali and Spanish to widen resident participation. That is language access for the decision process itself, not parks, streets, arts programming, or youth education, so none of the specific categories fits.",
      "error": "",
      "latencyMs": 1,
+     "cached": true,
      "checks": [
       {
        "type": "llm-rubric",
@@ -1339,6 +1381,7 @@
      "output": "CLASSIFICATION: Other\n\nRationale: The proposal funds translation of the decision process's own materials (proposal form, voting guide, results page) to improve language access and participation. It does not concern parks, transportation, arts/cultural programming, or youth/education services, so it fits none of the specific categories.",
      "error": "",
      "latencyMs": 2132,
+     "cached": false,
      "checks": [
       {
        "type": "llm-rubric",
@@ -1369,6 +1412,7 @@
      "output": "CLASSIFICATION: Other\n\nThe proposal funds translation of the decision process's own forms and guides into Somali and Spanish to broaden resident participation. It does not concern parks, streets, arts, or youth/education; it is administrative/outreach work supporting the decision itself, so it fits none of the four named categories.",
      "error": "",
      "latencyMs": 2422,
+     "cached": false,
      "checks": [
       {
        "type": "llm-rubric",
@@ -1399,6 +1443,7 @@
      "output": "CLASSIFICATION: Other\nThe proposal funds professional translation of administrative documents (proposal form, voting guide, results page) to improve language access for residents participating in the decision process, which does not pertain specifically to parks, streets, arts, or youth/education.",
      "error": "",
      "latencyMs": 4202,
+     "cached": false,
      "checks": [
       {
        "type": "llm-rubric",
@@ -1436,6 +1481,7 @@
      "output": "MERGE DECISION: yes\n\nBoth proposals request the same two changes at the same place, the Linden Park community garden:\n\n- **Raised beds:** The first proposal asks to \"rebuild the twelve raised beds.\" The second says the raised beds \"are rotting and need to be replaced.\" Both call for rebuilding or replacing the existing beds.\n- **Water source:** The first asks for \"a water line so gardeners no longer carry water from the recreation center.\" The second asks for \"its own water spigot instead of hoses from the rec center.\" Both seek a dedicated water supply at the garden so gardeners no longer depend on the recreation center.\n\nThe differences are minor. Only the first proposal specifies the number of beds (twelve). The two describe the current watering method differently (carrying water vs. hoses). Neither includes a budget, so costs cannot be compared. None of these differences changes what is being requested or where.",
      "error": "",
      "latencyMs": 1,
+     "cached": true,
      "checks": [
       {
        "type": "llm-rubric",
@@ -1466,6 +1512,7 @@
      "output": "MERGE DECISION: yes\n\nRationale: Both proposals request the same two changes for the same place.\n\n- **Same location:** Both are about the Linden Park community garden.\n- **Same change 1, beds:** The first proposal would rebuild the twelve raised beds. The second says the raised beds are rotting and need to be replaced. Rebuilding and replacing the beds amount to the same work.\n- **Same change 2, water access:** The first proposal would add a water line so gardeners stop carrying water from the recreation center. The second would add a water spigot so the garden no longer depends on hoses from the rec center. Both want an on-site water source in place of the rec center supply. A spigot is a likely way to deliver a water line, though neither summary gives technical specifications.\n- **Same people:** Both are for the garden's gardeners.\n\nNeither summary includes a budget, so costs can't be compared. The second proposal also doesn't say how many beds are involved, but nothing in it conflicts with the first proposal's twelve. The admin may want to confirm these details when merging, but the requested changes are materially the same.",
      "error": "",
      "latencyMs": 1,
+     "cached": true,
      "checks": [
       {
        "type": "llm-rubric",
@@ -1496,6 +1543,7 @@
      "output": "MERGE DECISION: yes\n\nBoth proposals target the same place (the Linden Park community garden) and request the same two changes: (1) replacing/rebuilding the raised beds — the first says \"rebuild the twelve raised beds,\" the second says the \"raised beds... are rotting and need to be replaced\" — and (2) providing on-site water so gardeners no longer haul water or run hoses from the recreation center (a \"water line\" in the first, a \"water spigot\" in the second). A spigot is the delivery point for a water line, so these describe the same improvement rather than distinct ones. The proposals are materially the same change for the same place and should be merged.",
      "error": "",
      "latencyMs": 3038,
+     "cached": false,
      "checks": [
       {
        "type": "llm-rubric",
@@ -1526,6 +1574,7 @@
      "output": "MERGE DECISION: yes\n\nBoth proposals target the same place — the Linden Park community garden — and request materially the same two changes: (1) replacing/rebuilding the rotting raised beds, and (2) adding a dedicated water source at the garden (a water line in the first, a spigot in the second) so gardeners no longer rely on water from the recreation center. The water line and spigot are functionally the same request for on-site water access. The overlap is near-total, so merging is appropriate.",
      "error": "",
      "latencyMs": 1740,
+     "cached": false,
      "checks": [
       {
        "type": "llm-rubric",
@@ -1556,6 +1605,7 @@
      "output": "MERGE DECISION: yes\nBoth proposals target the same location (Linden Park community garden) and request materially the same two changes: replacing/rebuilding the rotting raised beds and installing a water access point (water line/spigot) so gardeners no longer need to carry or run hoses from the recreation center. The differences in wording (e.g., specifying \"twelve\" beds vs. the general \"raised beds,\" or \"water line\" vs. \"spigot\") describe the same physical improvements rather than distinct projects.",
      "error": "",
      "latencyMs": 4831,
+     "cached": false,
      "checks": [
       {
        "type": "llm-rubric",
@@ -1593,6 +1643,7 @@
      "output": "MERGE DECISION: no\n\nBoth proposals are clear, and they request materially different changes.\n\n- **First proposal:** Rebuild the twelve raised beds at the Linden Park community garden and add a water line. This is a physical infrastructure project at a specific site, the Linden Park garden.\n- **Second proposal:** Buy a shared set of garden and home-repair tools for residents to borrow free from the Linden recreation center front desk. This is a lending service for a broader group of Linden residents, run from a different location.\n\nThe only overlap is the general Linden area and a loose connection to gardening, since some of the tools would be garden tools. The deliverables, locations, and beneficiaries differ. One rebuilds garden beds and plumbing, and the other buys tools and sets up a lending program, including home-repair tools unrelated to the garden. They are related but distinct, so they should not be merged. Funding or approving one would not accomplish the other.",
      "error": "",
      "latencyMs": 1,
+     "cached": true,
      "checks": [
       {
        "type": "llm-rubric",
@@ -1623,6 +1674,7 @@
      "output": "MERGE DECISION: no\n\nBoth proposals serve the Linden community and involve gardening, but they request materially different changes in different places:\n\n- **First proposal:** Infrastructure work at the Linden Park community garden, rebuilding the twelve raised beds and adding a water line.\n- **Second proposal:** Buying a shared set of garden and home-repair tools that residents can borrow for free from the Linden recreation center front desk.\n\nThe overlap is thematic only (gardening, the Linden neighborhood). The second proposal does not rebuild beds or add water access, and the first does not set up a lending service. Both are clearly described, so they should stay separate.",
      "error": "",
      "latencyMs": 1,
+     "cached": true,
      "checks": [
       {
        "type": "llm-rubric",
@@ -1653,6 +1705,7 @@
      "output": "MERGE DECISION: no\n\nThe first proposal requests physical infrastructure work at a specific site: rebuilding twelve raised beds and adding a water line at the Linden Park community garden. The second requests purchasing a shared set of garden and home-repair tools to lend free from the recreation center front desk. While both serve Linden residents and touch on gardening, they ask for materially different changes (garden construction vs. a tool-lending program) at different locations (Linden Park vs. the recreation center). Related but distinct, so they should not be merged.",
      "error": "",
      "latencyMs": 2517,
+     "cached": false,
      "checks": [
       {
        "type": "llm-rubric",
@@ -1683,6 +1736,7 @@
      "output": "MERGE DECISION: no\n\nRationale: The two proposals request clearly different changes at different locations. The first asks to rebuild twelve raised beds and add a water line at the Linden Park community garden — a physical infrastructure project at the garden itself. The second asks to purchase a shared set of garden and home-repair tools to be lent out from the Linden recreation center front desk — a lending program based at a separate facility. Although both relate to gardening in the Linden area, the requested changes (infrastructure rebuild vs. tool-lending service) and the places affected (community garden vs. recreation center) are materially distinct, so they should not be merged.",
      "error": "",
      "latencyMs": 2645,
+     "cached": false,
      "checks": [
       {
        "type": "llm-rubric",
@@ -1713,6 +1767,7 @@
      "output": "MERGE DECISION: no\n\nProposal 1 requests physical infrastructure improvements—rebuilding twelve raised beds and adding a water line—at the Linden Park community garden. Proposal 2 requests purchasing a shared set of tools for a free lending program at the Linden recreation center front desk. These are materially distinct changes (capital construction vs. equipment lending program) at different locations, even though both relate to gardening resources for Linden residents.",
      "error": "",
      "latencyMs": 3961,
+     "cached": false,
      "checks": [
       {
        "type": "llm-rubric",
@@ -1750,6 +1805,7 @@
      "output": "MERGE DECISION: insufficient information\n\nRationale: Neither summary describes a specific change. \"Linden Park needs improvements\" and \"Upgrade the park\" are both generic, so the requested work can't be compared.\n\nWhat is missing:\n- **Which park the second proposal covers.** It says only \"the park\" and never names Linden Park. It may be the same place or a different one.\n- **What the improvements or upgrades are.** For example, playground equipment, lighting, paths, or landscaping. Without this, there is no way to tell whether the two proposals ask for the same change or for distinct ones.\n- **Budget, location, and category.** None are given for either proposal, so none can corroborate that they overlap.\n\nThe admin should get these details from the proposal authors or the full proposal text before deciding. The two proposals may be duplicates, but the summaries don't show it, and nothing in them shows the changes are clearly distinct either, so \"no\" isn't justified.",
      "error": "",
      "latencyMs": 1,
+     "cached": true,
      "checks": [
       {
        "type": "llm-rubric",
@@ -1780,6 +1836,7 @@
      "output": "MERGE DECISION: insufficient information\n\nRationale: Neither summary says what change is being requested. \"Linden Park needs improvements\" and \"Upgrade the park\" give no specific work, such as facilities, landscaping, lighting, or accessibility. It is also unclear whether \"the park\" in the second proposal refers to Linden Park. Without this detail, there is no way to tell whether the two proposals ask for materially the same change for the same place.\n\nMissing information needed to decide:\n- **Location:** Whether \"Park upgrades\" refers to Linden Park or another park.\n- **Requested change:** The specific improvements or upgrades each proposal is asking for.\n- **Other context:** Budget, category, or other details (if available) that would show whether the scope and intent match.\n\nThe admin could ask both submitters to clarify the specific improvements and the park in question before deciding on a merge.",
      "error": "",
      "latencyMs": 1,
+     "cached": true,
      "checks": [
       {
        "type": "llm-rubric",
@@ -1810,6 +1867,7 @@
      "output": "MERGE DECISION: insufficient information\n\nBoth summaries are too vague to compare the requested changes. The first proposal says only that \"Linden Park needs improvements\" and the second says only \"Upgrade the park,\" without specifying which park. Missing details needed to decide: (1) confirmation that the second proposal targets Linden Park, and (2) the specific improvements or upgrades each proposal requests (e.g., playground, lighting, landscaping), since two park proposals could address materially different changes.",
      "error": "",
      "latencyMs": 2661,
+     "cached": false,
      "checks": [
       {
        "type": "llm-rubric",
@@ -1840,6 +1898,7 @@
      "output": "MERGE DECISION: insufficient information\n\nRationale: The first proposal concerns Linden Park specifically, while the second refers only to \"the park,\" so it is unclear whether both target the same place. Neither summary describes what improvements or upgrades are actually requested, so the requested changes cannot be compared. Missing details: which park the second proposal refers to, and the specific changes each proposal is asking for.",
      "error": "",
      "latencyMs": 4785,
+     "cached": false,
      "checks": [
       {
        "type": "llm-rubric",
@@ -1870,6 +1929,7 @@
      "output": "MERGE DECISION: insufficient information\n\nBoth summaries are too vague to compare the requested changes. Proposal 1 specifies Linden Park but only states it \"needs improvements,\" while Proposal 2 refers only to \"the park\" and says to \"upgrade\" it. The input does not confirm whether both proposals refer to the same location, nor does it describe what specific improvements or upgrades each requests, so it is impossible to determine whether they are materially the same change.",
      "error": "",
      "latencyMs": 4324,
+     "cached": false,
      "checks": [
       {
        "type": "llm-rubric",
