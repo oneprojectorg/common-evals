@@ -129,6 +129,10 @@ eval-hf-kimi:
 eval-hf-mistral:
     npx --yes promptfoo@latest eval -c {{config}} --filter-providers "huggingface:.*Mistral-Large-4" --grader "{{grader}}"
 
+# Run Mistral 5 Flash on Hugging Face's router only. Set HF_TOKEN; the grader uses it too.
+eval-hf-mistral5:
+    npx --yes promptfoo@latest eval -c {{config}} --filter-providers "huggingface:.*NemoChonk" --grader "{{grader}}"
+
 # Run the comparison providers whose API keys are set and write results/matrix.json. The grader's key is required; ANTHROPIC_API_KEY, OPENAI_API_KEY, GOOGLE_API_KEY, TOGETHER_API_KEY, and HF_TOKEN each add their models.
 eval-matrix:
     #!/usr/bin/env bash

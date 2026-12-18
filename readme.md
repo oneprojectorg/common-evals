@@ -162,6 +162,7 @@ just eval-hf-inkling-mini  # Inkling 2 Mini
 just eval-hf-inkling-full  # Inkling, the full model (Modal is its only route)
 just eval-hf-kimi      # Kimi K3
 just eval-hf-mistral   # Mistral Large 4
+just eval-hf-mistral5  # Mistral 5 Flash (preview)
 ```
 
 
