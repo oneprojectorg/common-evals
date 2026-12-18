@@ -1,0 +1,19 @@
+model,task,cases,passes,pass_rate,mean_score,ungraded
+Anthropic Claude Opus 5.5,all,48,39,0.813,0.875,0
+Anthropic Claude Opus 5.5,classification,48,39,0.813,0.875,0
+Anthropic Claude Sonnet 5.5,all,48,38,0.792,0.861,0
+Anthropic Claude Sonnet 5.5,classification,48,38,0.792,0.861,0
+Hugging Face GLM-5.3 Flash,all,48,37,0.771,0.846,0
+Hugging Face GLM-5.3 Flash,classification,48,37,0.771,0.846,0
+Hugging Face Inkling,all,48,39,0.813,0.873,0
+Hugging Face Inkling,classification,48,39,0.813,0.873,0
+Hugging Face Inkling 2 Mini,all,46,37,0.804,0.869,2
+Hugging Face Inkling 2 Mini,classification,46,37,0.804,0.869,2
+Hugging Face Inkling 2 Small,all,48,39,0.813,0.874,0
+Hugging Face Inkling 2 Small,classification,48,39,0.813,0.874,0
+Hugging Face Kimi K3,all,48,38,0.792,0.860,0
+Hugging Face Kimi K3,classification,48,38,0.792,0.860,0
+Hugging Face Mistral 5 Flash,all,48,39,0.813,0.875,0
+Hugging Face Mistral 5 Flash,classification,48,39,0.813,0.875,0
+Hugging Face Mistral Large 4,all,48,37,0.771,0.840,0
+Hugging Face Mistral Large 4,classification,48,37,0.771,0.840,0
